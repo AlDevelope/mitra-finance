@@ -38,7 +38,7 @@ const DendaPage: React.FC = () => {
         <p className="text-gray-500">Hitung perkiraan denda keterlambatan. Tidak tersimpan ke database.</p>
       </header>
 
-      <div className="glass p-6 rounded-3xl space-y-5">
+      <div className="glass p-6 rounded-2xl space-y-5">
         <div>
           <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Ambil dari Nasabah (opsional)</label>
           <select
@@ -124,14 +124,14 @@ const DendaPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="glass p-6 rounded-3xl">
+        <div className="glass p-6 rounded-2xl">
           <div className="flex items-center gap-2 mb-2 text-danger">
             <AlertTriangle className="w-5 h-5" />
             <p className="text-xs font-bold uppercase tracking-widest">Denda</p>
           </div>
           <p className="text-3xl font-bold text-danger">{formatRupiah(denda)}</p>
         </div>
-        <div className="glass p-6 rounded-3xl">
+        <div className="glass p-6 rounded-2xl">
           <div className="flex items-center gap-2 mb-2 text-primary">
             <Calculator className="w-5 h-5" />
             <p className="text-xs font-bold uppercase tracking-widest">Total (Sisa + Denda)</p>

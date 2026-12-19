@@ -54,14 +54,14 @@ const RemindersPage: React.FC = () => {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="glass p-6 rounded-3xl">
+        <div className="glass p-6 rounded-2xl">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-primary/10 text-primary rounded-xl"><Users className="w-5 h-5" /></div>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Belum Lunas</p>
           </div>
           <p className="text-2xl font-bold">{belumLunas.length} <span className="text-sm text-gray-400">nasabah</span></p>
         </div>
-        <div className="glass p-6 rounded-3xl border-2 border-red-50/60">
+        <div className="glass p-6 rounded-2xl border-2 border-red-50/60">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-red-100 text-red-600 rounded-xl"><AlertTriangle className="w-5 h-5" /></div>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Menunggak</p>
@@ -69,7 +69,7 @@ const RemindersPage: React.FC = () => {
           <p className="text-2xl font-bold text-danger">{menunggak.length} <span className="text-sm text-gray-400">nasabah</span></p>
           <p className="text-xs font-bold text-gray-400 mt-1">{formatRupiah(totalTunggakan)}</p>
         </div>
-        <div className="glass p-6 rounded-3xl">
+        <div className="glass p-6 rounded-2xl">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 bg-accent/10 text-accent rounded-xl"><Wallet className="w-5 h-5" /></div>
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Total Piutang Aktif</p>
@@ -93,7 +93,7 @@ const RemindersPage: React.FC = () => {
 
       <div className="space-y-3">
         {sorted.map((nasabah) => (
-          <div key={nasabah.id} className="glass p-4 md:p-5 rounded-3xl flex items-center justify-between gap-3">
+          <div key={nasabah.id} className="glass p-4 md:p-5 rounded-2xl flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center font-bold text-primary text-sm shrink-0">
                 {nasabah.nama.charAt(0)}
@@ -136,7 +136,7 @@ const RemindersPage: React.FC = () => {
         ))}
 
         {sorted.length === 0 && (
-          <div className="bg-gray-50 p-10 rounded-3xl text-center text-gray-400 font-medium">
+          <div className="bg-gray-50 p-10 rounded-2xl text-center text-gray-400 font-medium">
             Tidak ada tagihan yang cocok. Semua nasabah sudah lunas atau tidak ada hasil pencarian.
           </div>
         )}

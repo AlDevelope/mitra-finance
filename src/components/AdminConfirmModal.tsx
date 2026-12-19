@@ -42,8 +42,8 @@ export const AdminConfirmModal: React.FC<AdminConfirmModalProps> = ({ isOpen, on
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-stone-950/45">
+      <div className="bg-white rounded-2xl w-full max-w-sm overflow-hidden shadow-lg animate-in zoom-in-95 duration-200">
         <div className="p-6">
           <div className="flex justify-between items-start mb-6">
             <div className="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center">
@@ -75,7 +75,7 @@ export const AdminConfirmModal: React.FC<AdminConfirmModalProps> = ({ isOpen, on
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-red-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-red-700 active:scale-[0.98] transition-all shadow-lg shadow-red-600/20 disabled:opacity-50"
+              className="w-full bg-red-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-red-700 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
             >
               {loading ? (
                 <>

@@ -295,7 +295,7 @@ const ImportPage: React.FC = () => {
 
       {!success ? (
         <div className="space-y-6">
-          <section className="glass p-10 rounded-[40px] border-2 border-dashed border-primary/20">
+          <section className="glass p-10 rounded-2xl border-2 border-dashed border-primary/20">
              <div 
               {...getRootProps()} 
               className={cn(
@@ -304,7 +304,7 @@ const ImportPage: React.FC = () => {
               )}
              >
                 <input {...getInputProps()} />
-                <div className="w-20 h-20 bg-accent rounded-3xl flex items-center justify-center mb-6 shadow-lg shadow-accent/20">
+                <div className="w-20 h-20 bg-accent rounded-2xl flex items-center justify-center mb-6 shadow-xs">
                   <Upload className="w-10 h-10 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-2">Pilih File Excel</h3>
@@ -313,7 +313,7 @@ const ImportPage: React.FC = () => {
           </section>
 
           {data.length > 0 && (
-            <section className="glass rounded-[40px] overflow-hidden">
+            <section className="glass rounded-2xl overflow-hidden">
                <div className="p-8 border-b border-gray-100 flex justify-between items-center bg-white">
                   <h3 className="font-bold flex items-center gap-2">
                     <FileBarChart className="w-5 h-5 text-accent" />
@@ -364,7 +364,7 @@ const ImportPage: React.FC = () => {
                   <button 
                     onClick={handleImport}
                     disabled={loading}
-                    className="bg-primary text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 flex items-center gap-3 hover:bg-primary-light transition-all disabled:opacity-50"
+                    className="bg-primary text-white px-10 py-4 rounded-2xl font-bold shadow-sm flex items-center gap-3 hover:bg-primary-light transition-all disabled:opacity-50"
                   >
                     {loading ? <RefreshCcw className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                     Konfirmasi Import Data
@@ -381,8 +381,8 @@ const ImportPage: React.FC = () => {
           )}
         </div>
       ) : (
-        <section className="glass p-20 rounded-[40px] text-center space-y-6">
-           <div className="w-24 h-24 bg-success rounded-full flex items-center justify-center mx-auto shadow-xl shadow-success/20">
+        <section className="glass p-20 rounded-2xl text-center space-y-6">
+           <div className="w-24 h-24 bg-success rounded-full flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle className="w-12 h-12 text-white" />
            </div>
            <h2 className="text-3xl font-bold">Import Berhasil!</h2>

@@ -165,7 +165,7 @@ const SystemSettings: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <BackupDataCard />
-        <section className="glass p-8 rounded-[40px]">
+        <section className="glass p-8 rounded-2xl">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-accent/10 text-accent rounded-2xl">
               <ImageIcon className="w-6 h-6" />
@@ -199,7 +199,7 @@ const SystemSettings: React.FC = () => {
             <button 
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+              className="w-full py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
             >
               <Save className="w-5 h-5" />
               Simpan Branding
@@ -207,7 +207,7 @@ const SystemSettings: React.FC = () => {
           </form>
         </section>
 
-        <section className="glass p-8 rounded-[40px] border-2 border-red-50/50">
+        <section className="glass p-8 rounded-2xl border-2 border-red-50/50">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-red-100 text-red-600 rounded-2xl">
               <Trash2 className="w-6 h-6" />
@@ -255,7 +255,7 @@ const SystemSettings: React.FC = () => {
           </div>
         </section>
 
-        <section className="glass p-8 rounded-[40px]">
+        <section className="glass p-8 rounded-2xl">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-blue-100 text-blue-600 rounded-2xl">
               <Lock className="w-6 h-6" />
@@ -291,7 +291,7 @@ const SystemSettings: React.FC = () => {
             <button 
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+              className="w-full py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
             >
               Simpan Perubahan
             </button>
@@ -314,7 +314,7 @@ const SystemSettings: React.FC = () => {
           message="Apakah Anda yakin ingin mengembalikan semua saldo keuangan menjadi Rp 0? Ini akan mengubah angka di dashboard utama."
         />
 
-        <section className="glass p-8 rounded-[40px]">
+        <section className="glass p-8 rounded-2xl">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-3 bg-primary/10 text-primary rounded-2xl">
               <ShieldCheck className="w-6 h-6" />
@@ -326,7 +326,7 @@ const SystemSettings: React.FC = () => {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-gray-50 p-6 rounded-3xl space-y-4">
+            <div className="bg-gray-50 p-6 rounded-2xl space-y-4">
               <div className="flex justify-between items-center group">
                 <span className="text-sm font-bold text-gray-500">Versi Aplikasi</span>
                 <span className="text-sm font-bold text-primary px-3 py-1 bg-white rounded-full shadow-sm">v2.4.0-digital</span>

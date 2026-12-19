@@ -265,12 +265,12 @@ const AngsuranLogPage: React.FC = () => {
       />
 
       {editLog && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" onClick={() => !savingEdit && setEditLog(null)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/40" onClick={() => !savingEdit && setEditLog(null)}>
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             onClick={e => e.stopPropagation()}
-            className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-[32px] shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden"
+            className="w-full max-w-lg bg-white dark:bg-[#1A1D21] rounded-2xl shadow-lg border border-gray-100 dark:border-white/10 overflow-hidden"
           >
             <div className="flex items-center justify-between px-8 pt-8 pb-4">
               <div className="flex items-center gap-3">
@@ -333,7 +333,7 @@ const AngsuranLogPage: React.FC = () => {
                 <button type="button" onClick={() => setEditLog(null)} disabled={savingEdit} className="flex-1 py-4 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 transition-all">
                   Batal
                 </button>
-                <button type="submit" disabled={savingEdit} className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-sm bg-accent text-white shadow-lg shadow-accent/20 hover:scale-[1.02] transition-all disabled:opacity-60 disabled:hover:scale-100">
+                <button type="submit" disabled={savingEdit} className="flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-sm bg-accent text-white shadow-xs transition-all disabled:opacity-60 ">
                   <Check className="w-4 h-4" /> {savingEdit ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
               </div>
@@ -351,53 +351,56 @@ const AngsuranLogPage: React.FC = () => {
           {isAdmin && (
             <button 
               onClick={() => setShowDeleteAllModal(true)}
-              className="px-6 py-4 bg-red-50 text-red-500 border border-red-100 rounded-[24px] font-bold text-sm hover:bg-red-100 transition-all flex items-center gap-2"
+              className="px-6 py-4 bg-red-50 text-red-500 border border-red-100 rounded-xl font-bold text-sm hover:bg-red-100 transition-all flex items-center gap-2"
             >
               <Trash2 className="w-4 h-4" /> Hapus Semua
             </button>
           )}
           <button 
             onClick={handleExport}
-            className="flex items-center gap-2 px-6 py-4 bg-white dark:bg-slate-900 border border-gray-100 dark:border-white/5 text-gray-600 dark:text-gray-400 rounded-[24px] font-bold text-sm hover:bg-gray-50 transition-all"
+            className="flex items-center gap-2 px-6 py-4 bg-white dark:bg-[#1A1D21] border border-gray-100 dark:border-white/5 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm hover:bg-gray-50 transition-all"
           >
             <Download className="w-5 h-5" /> Export Excel
           </button>
-          <label className="flex items-center gap-2 px-6 py-4 bg-white dark:bg-slate-900 border border-gray-100 dark:border-white/5 text-gray-600 dark:text-gray-400 rounded-[24px] font-bold text-sm cursor-pointer hover:bg-gray-50 transition-all">
+          <label className="flex items-center gap-2 px-6 py-4 bg-white dark:bg-[#1A1D21] border border-gray-100 dark:border-white/5 text-gray-600 dark:text-gray-400 rounded-xl font-bold text-sm cursor-pointer hover:bg-gray-50 transition-all">
             <Upload className="w-5 h-5" /> Import Angsuran
             <input type="file" hidden onChange={importExcel} accept=".xlsx, .xls" />
           </label>
           <button 
             onClick={() => setShowAdd(!showAdd)}
-            className="flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-[24px] font-bold text-sm shadow-xl shadow-accent/20 hover:scale-[1.02] transition-all"
+            className="flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-xl font-bold text-sm shadow-sm transition-all"
           >
             <Plus className="w-5 h-5" /> Catat Log Baru
           </button>
         </div>
       </header>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-        <div className="glass p-4 md:p-8 rounded-2xl md:rounded-[40px] bg-green-500 text-white relative overflow-hidden shadow-lg shadow-green-500/10">
-          <div className="absolute top-0 right-0 w-12 h-12 md:w-24 md:h-24 bg-white/10 rounded-full -mr-4 -mt-4 md:-mr-8 md:-mt-8" />
-          <TrendingUp className="w-4 h-4 md:w-6 md:h-6 mb-2 md:mb-4 text-white/50" />
-          <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-white/70">Total Masuk</p>
-          <h3 className="text-sm md:text-2xl font-black mt-1 leading-none">{formatRupiah(totals.masuk)}</h3>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        <div className="glass p-4 md:p-5 rounded-2xl">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Total Masuk</p>
+            <TrendingUp className="w-4 h-4 text-success" />
+          </div>
+          <h3 className="text-base md:text-2xl font-bold text-success tabular-nums leading-tight">{formatRupiah(totals.masuk)}</h3>
         </div>
-        <div className="glass p-4 md:p-8 rounded-2xl md:rounded-[40px] bg-red-500 text-white relative overflow-hidden shadow-lg shadow-red-500/10">
-          <div className="absolute top-0 right-0 w-12 h-12 md:w-24 md:h-24 bg-white/10 rounded-full -mr-4 -mt-4 md:-mr-8 md:-mt-8" />
-          <TrendingDown className="w-4 h-4 md:w-6 md:h-6 mb-2 md:mb-4 text-white/50" />
-          <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-white/70">Total Keluar</p>
-          <h3 className="text-sm md:text-2xl font-black mt-1 leading-none">{formatRupiah(totals.keluar)}</h3>
+        <div className="glass p-4 md:p-5 rounded-2xl">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Total Keluar</p>
+            <TrendingDown className="w-4 h-4 text-danger" />
+          </div>
+          <h3 className="text-base md:text-2xl font-bold text-danger tabular-nums leading-tight">{formatRupiah(totals.keluar)}</h3>
         </div>
-        <div className="glass p-4 md:p-8 rounded-2xl md:rounded-[40px] bg-primary text-white relative overflow-hidden shadow-lg shadow-primary/10 col-span-2 md:col-span-1">
-          <div className="absolute top-0 right-0 w-12 h-12 md:w-24 md:h-24 bg-white/10 rounded-full -mr-4 -mt-4 md:-mr-8 md:-mt-8" />
-          <Wallet className="w-4 h-4 md:w-6 md:h-6 mb-2 md:mb-4 text-white/50" />
-          <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-white/70">Sisa Saldo</p>
-          <h3 className="text-sm md:text-2xl lg:text-3xl font-black mt-1 leading-none">{formatRupiah(totals.saldo)}</h3>
+        <div className="p-4 md:p-5 rounded-2xl bg-primary text-white col-span-2 md:col-span-1">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-100">Sisa Saldo</p>
+            <Wallet className="w-4 h-4 text-emerald-200" />
+          </div>
+          <h3 className="text-lg md:text-2xl font-bold tabular-nums leading-tight">{formatRupiah(totals.saldo)}</h3>
         </div>
       </div>
 
       {showAdd && (
-        <motion.section initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="glass p-8 rounded-[40px] border-2 border-accent/10">
+        <motion.section initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="glass p-8 rounded-2xl border-2 border-accent/10">
           <form onSubmit={handleAdd} className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
             <div className="space-y-1.5">
               <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-1">Tanggal</label>
@@ -437,12 +440,12 @@ const AngsuranLogPage: React.FC = () => {
                 />
               </div>
             </div>
-            <button type="submit" className="bg-accent text-white py-4 rounded-2xl font-bold shadow-lg shadow-accent/20">Simpan Log</button>
+            <button type="submit" className="bg-accent text-white py-4 rounded-2xl font-bold shadow-xs">Simpan Log</button>
           </form>
         </motion.section>
       )}
 
-      <div className="glass rounded-[40px] overflow-hidden">
+      <div className="glass rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left min-w-[700px]">
             <thead>
@@ -472,7 +475,7 @@ const AngsuranLogPage: React.FC = () => {
                   <td className="px-6 py-5">
                     <div className="flex flex-col">
                        <span className="text-[9px] font-bold text-gray-400 uppercase tracking-tighter">Balance</span>
-                       <span className="font-black text-primary dark:text-sky-400 text-base leading-tight">{formatRupiah(l.total)}</span>
+                       <span className="font-black text-primary dark:text-emerald-400 text-base leading-tight">{formatRupiah(l.total)}</span>
                     </div>
                   </td>
                   <td className="px-6 py-5 text-right">

@@ -1,101 +1,185 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Brand — biru profesional, bersih (gaya loan management / fintech) */
-  --color-primary: #1D4ED8;        /* blue-700  — deep, trustworthy */
-  --color-primary-light: #3B82F6;  /* blue-500 */
-  --color-accent: #2563EB;         /* blue-600  — tombol utama (CTA) */
+  /* Warm Swiss Financial Ledger — tenang, bersih, berwibawa */
+  --color-primary: #0F5132;        /* deep pine — kepercayaan & stabilitas finansial */
+  --color-primary-light: #196944;  /* hover primary */
+  --color-accent: #146C43;         /* pine accent — CTA utama & active indicator */
+  --color-accent-light: #198754;
 
-  /* Warna fungsional */
-  --color-success: #059669;        /* emerald-600 */
-  --color-danger: #DC2626;         /* red-600 */
-  --color-warning: #F59E0B;        /* amber-500 */
+  /* Warna semantik (khusus status & makna, bukan dekorasi) */
+  --color-success: #15803D;        /* green-700 — lunas / masuk */
+  --color-danger: #B91C1C;         /* red-700 — menunggak / hapus / sisa cicilan */
+  --color-warning: #B45309;        /* amber-700 — perhatian / jatuh tempo */
 
-  --color-bg-dark: #0F172A;        /* slate-900 */
+  --color-bg-dark: #141619;        /* deep warm charcoal */
+  --color-canvas: #F7F6F2;         /* warm stone paper */
+  --color-surface: #FFFFFF;
+  --color-border-subtle: #E7E5DF;
 
-  --shadow-glass: 0 4px 24px -8px rgba(15, 23, 42, 0.12);
+  --shadow-glass: 0 1px 2px rgba(24, 24, 27, 0.04);
 }
 
 @layer base {
+  html {
+    color-scheme: light dark;
+  }
+
   body {
     @apply font-sans antialiased;
-    color: #0f172a;                /* slate-900 */
-    background-color: #f1f5f9;     /* slate-100 — kanvas lembut & bersih */
+    color: #1C1917;                /* stone-900 — lembut, bukan hitam pekat */
+    background-color: #F7F6F2;     /* warm alabaster / paper canvas */
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4 {
     letter-spacing: -0.02em;
   }
+
+  /* Presisi angka vertikal untuk nominal Rupiah, persentase, dan tabel */
+  table, td, th, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #0F5132;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0F5132;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
+  /* Permukaan kartu bersih berbasis border tipis 1px (tanpa blur palsu / shadow berlebihan) */
   .glass {
-    background-color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid #e2e8f0;                 /* slate-200 — border tipis rapi */
-    box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06),
-                0 8px 24px -12px rgba(15, 23, 42, 0.10);
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5DF;
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
   }
 
   .dark .glass {
-    background-color: rgba(15, 23, 42, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    background-color: #1A1D21;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
   }
 
+  /* Sidebar rail bersih */
   .glass-dark {
-    background-color: rgba(15, 23, 42, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #F1EFEA;
+    border-right: 1px solid #E5E2DA;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(28, 25, 23, 0.14);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(28, 25, 23, 0.25);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar-track,
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-primary: #3B82F6;      /* blue-500 — lebih terang di dark mode */
-    --color-bg-dark: #0F172A;
+    --color-primary: #34D399;
+    --color-primary-light: #10B981;
+    --color-accent: #10B981;
+    --color-accent-light: #34D399;
+    --color-success: #4ADE80;
+    --color-danger: #F87171;
+    --color-warning: #FBBF24;
+    --color-bg-dark: #111315;
+    --color-canvas: #111315;
+    --color-surface: #1A1D21;
+    --color-border-subtle: rgba(255, 255, 255, 0.08);
   }
 
-  @layer base {
-    body {
-      color: #f1f5f9;              /* slate-100 */
-      background-color: #0F172A;   /* slate-900 */
-    }
+  body {
+    color: #F3F4F6;
+    background-color: #111315;
   }
 
-  @layer components {
-    .glass {
-      background-color: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
+  :focus-visible {
+    outline-color: #34D399;
+  }
+
+  .glass {
+    background-color: #1A1D21;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+
+  .glass-dark {
+    background-color: #16181C;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.15);
   }
 
   .bg-white {
-    @apply bg-slate-900;
+    background-color: #1A1D21;
   }
 
-  .bg-gray-50 {
-    @apply bg-slate-800/50;
+  .bg-gray-50, .bg-stone-50 {
+    background-color: rgba(255, 255, 255, 0.04);
   }
 
-  .text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600 {
-    @apply !text-slate-100;
+  .bg-gray-100, .bg-stone-100 {
+    background-color: rgba(255, 255, 255, 0.07);
   }
 
-  .text-gray-500, .text-gray-400 {
-    @apply !text-slate-400;
+  .text-gray-900, .text-gray-800, .text-gray-700, .text-stone-900, .text-stone-800 {
+    color: #F3F4F6 !important;
   }
 
-  .border-gray-100, .border-gray-50, .border-gray-200 {
-    @apply !border-slate-800;
+  .text-gray-600, .text-stone-600 {
+    color: #D1D5DB !important;
+  }
+
+  .text-gray-500, .text-gray-400, .text-stone-500, .text-stone-400 {
+    color: #9CA3AF !important;
+  }
+
+  .border-gray-100, .border-gray-50, .border-gray-200, .border-stone-200, .border-stone-100 {
+    border-color: rgba(255, 255, 255, 0.08) !important;
   }
 
   input, textarea, select {
-    @apply bg-slate-800 text-white border-slate-700;
+    background-color: #20242A;
+    color: #F3F4F6;
+    border-color: rgba(255, 255, 255, 0.12);
   }
 }

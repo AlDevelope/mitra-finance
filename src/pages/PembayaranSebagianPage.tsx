@@ -108,7 +108,7 @@ const PembayaranSebagianPage: React.FC = () => {
         <p>Catatan ini bersifat <b>tambahan</b> dan tidak otomatis mengubah saldo / sisa cicilan nasabah. Penyesuaian saldo tetap dilakukan manual seperti biasa.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="glass p-6 rounded-3xl space-y-4">
+      <form onSubmit={handleSubmit} className="glass p-6 rounded-2xl space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
             <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Nasabah</label>
@@ -170,7 +170,7 @@ const PembayaranSebagianPage: React.FC = () => {
         </button>
       </form>
 
-      <div className="glass p-6 rounded-3xl">
+      <div className="glass p-6 rounded-2xl">
         <div className="flex items-center gap-2 mb-4">
           <HandCoins className="w-5 h-5 text-primary" />
           <h3 className="font-bold">Riwayat Pembayaran Sebagian</h3>

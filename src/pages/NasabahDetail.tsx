@@ -263,11 +263,11 @@ const NasabahDetail: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <section className="glass p-8 rounded-[40px] relative overflow-hidden">
+          <section className="glass p-8 rounded-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full -mr-10 -mt-10 blur-3xl" />
             
             <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center md:items-center text-center md:text-left">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl md:rounded-3xl bg-primary text-white flex items-center justify-center text-3xl md:text-4xl font-black shadow-xl">
+              <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl md:rounded-2xl bg-primary text-white flex items-center justify-center text-3xl md:text-4xl font-black shadow-xl">
                 {nasabah.nama.charAt(0)}
               </div>
               <div className="flex-1 w-full">
@@ -287,19 +287,19 @@ const NasabahDetail: React.FC = () => {
                   <div className="mt-6 flex flex-col sm:flex-row gap-3">
                      <button 
                       onClick={() => setShowShareCard(true)}
-                      className="bg-green-500 text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-[24px] font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-xl shadow-green-500/20 hover:scale-[1.02] transition-all"
+                      className="bg-green-500 text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-xl font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-sm transition-all"
                      >
                        <MessageCircle className="w-5 h-5 md:w-6 md:h-6" /> WhatsApp
                      </button>
                      <button 
                       onClick={() => setShowShareCard(true)}
-                      className="bg-accent text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-[24px] font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-xl shadow-accent/20 hover:scale-[1.02] transition-all"
+                      className="bg-accent text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-xl font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-sm transition-all"
                      >
                        <Share2 className="w-5 h-5 md:w-6 md:h-6" /> Bagikan Status
                      </button>
                      <button 
                       onClick={() => printStrukBukti({ nasabah, history, settings, isLunas: nasabah.status === NasabahStatus.LUNAS || nasabah.sisa_angsuran === 0 })}
-                      className="bg-[#0A1628] text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-[24px] font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-xl shadow-slate-900/20 hover:scale-[1.02] transition-all"
+                      className="bg-[#0A1628] text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-xl font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-sm transition-all"
                      >
                        <Printer className="w-5 h-5 md:w-6 md:h-6" /> Cetak Struk
                      </button>
@@ -331,7 +331,7 @@ const NasabahDetail: React.FC = () => {
             </div>
           </section>
 
-          <section className="glass p-8 rounded-[40px]">
+          <section className="glass p-8 rounded-2xl">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-xl font-bold flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-accent" />
@@ -369,7 +369,7 @@ const NasabahDetail: React.FC = () => {
             </div>
           </section>
 
-          <section className="glass rounded-[40px] overflow-hidden">
+          <section className="glass rounded-2xl overflow-hidden">
             <div className="p-8 pb-0 flex justify-between items-center">
                <h3 className="text-xl font-bold flex items-center gap-2">
                 <History className="w-5 h-5 text-accent" />
@@ -425,29 +425,28 @@ const NasabahDetail: React.FC = () => {
       </div>
 
         <div className="space-y-6">
-          <section className="glass p-8 rounded-[40px] bg-primary text-white shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16" />
-            <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-              <Wallet className="w-5 h-5 text-accent" />
+          <section className="p-6 rounded-2xl bg-primary text-white">
+            <h3 className="text-sm font-semibold mb-5 flex items-center gap-2 text-emerald-100">
+              <Wallet className="w-4 h-4 text-emerald-200" />
               Sisa Cicilan
             </h3>
             <div className="space-y-1">
-              <p className="text-xs text-white/50 uppercase tracking-widest font-bold">Total Rupiah</p>
-              <h4 className="text-3xl font-bold">{formatRupiah(nasabah.sisa_hutang)}</h4>
+              <p className="text-[11px] text-emerald-100/80 uppercase tracking-wider font-semibold">Total Rupiah</p>
+              <h4 className="text-3xl font-bold tabular-nums">{formatRupiah(nasabah.sisa_hutang)}</h4>
             </div>
-            <div className="mt-8 flex justify-between items-end">
+            <div className="mt-6 pt-4 border-t border-white/15 flex justify-between items-end">
               <div>
-                <p className="text-xs text-white/50 uppercase tracking-widest font-bold">Sisa Angsuran</p>
-                <p className="text-xl font-bold">{nasabah.sisa_angsuran} <span className="text-xs text-white/40">MGU</span></p>
+                <p className="text-[11px] text-emerald-100/80 uppercase tracking-wider font-semibold">Sisa Angsuran</p>
+                <p className="text-xl font-bold tabular-nums">{nasabah.sisa_angsuran} <span className="text-xs font-normal text-emerald-100/70">MGU</span></p>
               </div>
-              <div className="bg-white/10 p-2 rounded-xl">
-                 <Clock className="w-6 h-6 text-accent" />
+              <div className="bg-white/10 p-2 rounded-lg">
+                <Clock className="w-5 h-5 text-emerald-200" />
               </div>
             </div>
           </section>
 
           {isAdmin && nasabah.status !== NasabahStatus.LUNAS && (
-            <section className="glass p-8 rounded-[40px] border-2 border-accent/20">
+            <section className="glass p-8 rounded-2xl border-2 border-accent/20">
               <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-primary">
                 <Plus className="w-6 h-6 text-accent" />
                 Catat Pembayaran
@@ -490,7 +489,7 @@ const NasabahDetail: React.FC = () => {
                 <button 
                   type="submit" 
                   disabled={payLoading}
-                  className="w-full bg-accent text-white py-4 rounded-2xl font-bold shadow-lg shadow-accent/20 hover:scale-[1.02] transition-all active:scale-95 disabled:grayscale"
+                  className="w-full bg-accent text-white py-4 rounded-2xl font-bold shadow-xs transition-all active:scale-95 disabled:grayscale"
                 >
                   {payLoading ? 'Menyimpan...' : 'Bayar Sekarang'}
                 </button>
@@ -498,7 +497,7 @@ const NasabahDetail: React.FC = () => {
             </section>
           )}
 
-          <section className="glass p-8 rounded-[40px]">
+          <section className="glass p-8 rounded-2xl">
             <h3 className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-4">Catatan Nasabah</h3>
             <div className="p-4 bg-gray-50 rounded-2xl text-sm font-medium text-gray-600 italic">
               {nasabah.catatan || 'Tidak ada catatan khusus untuk nasabah ini.'}
@@ -508,11 +507,11 @@ const NasabahDetail: React.FC = () => {
       </div>
 
       {showLunasModal && nasabah && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-stone-950/55">
            <motion.div 
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white dark:bg-slate-900 rounded-[40px] p-10 max-w-md w-full text-center relative overflow-hidden shadow-2xl"
+            className="bg-white dark:bg-[#1A1D21] rounded-2xl p-10 max-w-md w-full text-center relative overflow-hidden shadow-lg"
            >
               <button 
                 onClick={() => setShowLunasModal(false)}
@@ -521,13 +520,13 @@ const NasabahDetail: React.FC = () => {
                 <XIcon className="w-5 h-5" />
               </button>
               {/* Confetti-like decor */}
-              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary via-accent to-success" />
+              <div className="absolute top-0 left-0 w-full h-2 bg-primary" />
               
               <div className="w-24 h-24 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
                  <CheckCircle2 className="w-12 h-12 text-success" />
               </div>
               
-              <h2 className="text-3xl font-black text-primary dark:text-sky-400 mb-2">SELAMAT!</h2>
+              <h2 className="text-3xl font-black text-primary dark:text-emerald-400 mb-2">SELAMAT!</h2>
               <p className="text-gray-500 dark:text-gray-400 font-medium mb-8">
                 Nasabah <span className="font-bold text-gray-900 dark:text-white">{nasabah.nama}</span> telah melunasi seluruh angsuran untuk <span className="font-bold text-gray-900 dark:text-white">{nasabah.barang}</span>.
               </p>
@@ -535,13 +534,13 @@ const NasabahDetail: React.FC = () => {
               <div className="space-y-4">
                  <button 
                   onClick={() => setShowShareCard(true)}
-                  className="w-full bg-green-500 text-white py-5 rounded-[24px] font-black text-lg flex items-center justify-center gap-3 shadow-xl shadow-green-500/20 hover:scale-[1.02] transition-all"
+                  className="w-full bg-green-500 text-white py-5 rounded-xl font-black text-lg flex items-center justify-center gap-3 shadow-sm transition-all"
                  >
                    <Share2 className="w-6 h-6" /> Bagikan Bukti Lunas
                  </button>
                  <button 
                   onClick={handleFinalizeLunas}
-                  className="w-full bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 py-4 rounded-[24px] font-bold hover:bg-gray-200 transition-all"
+                  className="w-full bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 py-4 rounded-xl font-bold hover:bg-gray-200 transition-all"
                  >
                    Hanya Selesai & Hapus Data
                  </button>

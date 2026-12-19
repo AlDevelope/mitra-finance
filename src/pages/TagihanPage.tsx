@@ -97,8 +97,7 @@ export const TagihanPage: React.FC = () => {
       </header>
 
       <div className="max-w-4xl mx-auto space-y-8">
-        <section className="glass p-8 rounded-[40px] relative overflow-hidden bg-primary text-white">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -mr-16 -mt-16" />
+        <section className="p-6 md:p-8 rounded-2xl bg-primary text-white">
           <div className="relative z-10">
             <div className="flex justify-between items-start mb-8">
               <div>
@@ -159,7 +158,7 @@ export const TagihanPage: React.FC = () => {
           </div>
         </section>
 
-        <section className="glass p-8 rounded-[40px]">
+        <section className="glass p-8 rounded-2xl">
            <h3 className="text-xl font-bold mb-8 flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-accent" />
             Timeline Angsuran
@@ -172,7 +171,7 @@ export const TagihanPage: React.FC = () => {
                  <div key={idx} className="flex flex-col items-center min-w-[70px] space-y-2">
                     <div className={cn(
                       "w-12 h-12 rounded-2xl flex items-center justify-center font-bold text-sm transition-all",
-                      isPaid ? "bg-success text-white shadow-lg shadow-success/20" : "bg-gray-100 text-gray-400"
+                      isPaid ? "bg-success text-white shadow-xs" : "bg-gray-100 text-gray-400"
                     )}>
                       {isPaid ? <CheckCircle2 className="w-6 h-6" /> : step}
                     </div>
@@ -188,13 +187,13 @@ export const TagihanPage: React.FC = () => {
              <a 
               href={generateNasabahPaymentMessage(nasabah)}
               target="_blank"
-              className="flex-[2] bg-accent text-white p-5 rounded-[24px] font-bold flex items-center justify-center gap-3 shadow-xl shadow-accent/20 hover:scale-[1.02] transition-all"
+              className="flex-[2] bg-accent text-white p-5 rounded-xl font-bold flex items-center justify-center gap-3 shadow-sm transition-all"
              >
                <CreditCard className="w-6 h-6" /> Bayar Sekarang
              </a>
              <button 
               onClick={() => setShowShareCard(true)}
-              className="flex-1 bg-white border border-gray-100 text-gray-500 p-5 rounded-[24px] font-bold flex items-center justify-center gap-3 hover:bg-gray-50 transition-all"
+              className="flex-1 bg-white border border-gray-100 text-gray-500 p-5 rounded-xl font-bold flex items-center justify-center gap-3 hover:bg-gray-50 transition-all"
              >
                <Camera className="w-6 h-6" /> Bagikan Status
              </button>
@@ -208,7 +207,7 @@ export const TagihanPage: React.FC = () => {
           </h3>
           <div className="space-y-3">
              {history.map((record) => (
-               <div key={record.id} className="glass p-5 rounded-3xl flex items-center justify-between">
+               <div key={record.id} className="glass p-5 rounded-2xl flex items-center justify-between">
                   <div className="flex items-center gap-4">
                      <div className="w-10 h-10 bg-primary/5 text-primary rounded-xl flex items-center justify-center">
                         <Clock className="w-5 h-5" />
@@ -225,7 +224,7 @@ export const TagihanPage: React.FC = () => {
                </div>
              ))}
              {history.length === 0 && (
-               <div className="bg-gray-100 p-8 rounded-[40px] text-center text-gray-400 font-medium">
+               <div className="bg-gray-100 p-8 rounded-2xl text-center text-gray-400 font-medium">
                   Belum ada catatan pembayaran.
                </div>
              )}

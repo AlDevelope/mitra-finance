@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { formatRupiah } from '../lib/formulas';
-import { Calculator, TrendingUp, Calendar, Clock, DollarSign, Wallet, Share2 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { TrendingUp, Calendar, Clock, DollarSign, Wallet, Share2 } from 'lucide-react';
 import { useSettings } from '../hooks/useSettings';
 import { SimulasiShareCard } from '../components/SimulasiShareCard';
 
@@ -10,8 +9,7 @@ const SimulasiPage: React.FC = () => {
   const [harga, setHarga] = useState(1650000);
   const [uangMuka, setUangMuka] = useState(300000);
   const [showShareModal, setShowShareModal] = useState(false);
-  
-  // Local state for smooth typing without cursor jumps
+
   const [localHarga, setLocalHarga] = useState(formatRupiah(1650000));
   const [localUangMuka, setLocalUangMuka] = useState(formatRupiah(300000));
 
@@ -30,7 +28,6 @@ const SimulasiPage: React.FC = () => {
 
   const pendanaan = useMemo(() => Math.max(0, harga - uangMuka), [harga, uangMuka]);
 
-  // Configurations from Image 3
   const weeklyTenors = [
     { label: '8 Minggu', masa: '(8X)', interest: 0.30, tenor: 8 },
     { label: '10 Minggu', masa: '(10X)', interest: 0.32, tenor: 10 },
@@ -73,166 +70,205 @@ const SimulasiPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 pb-20">
-      <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div className="space-y-1">
-          <h2 className="text-3xl font-black tracking-tight text-primary dark:text-sky-400">Mitra Finance 99</h2>
-          <p className="text-gray-500 dark:text-slate-400 font-medium italic">"Berkembang, Bertumbuh, Berinovasi"</p>
+    <div className="space-y-6 pb-10">
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-stone-200/80 dark:border-white/10 pb-5">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 dark:text-white">
+            Simulasi Pembiayaan
+          </h2>
+          <p className="text-sm text-stone-500 dark:text-stone-400 mt-0.5">
+            Hitung cicilan mingguan, bulanan, dan estimasi keuntungan secara otomatis.
+          </p>
         </div>
-        <button 
+        <button
           onClick={() => setShowShareModal(true)}
-          className="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-2xl flex items-center gap-2 transition-transform active:scale-95 shadow-lg shadow-primary/20"
+          className="bg-primary hover:bg-primary-light text-white font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center gap-2 transition-colors"
         >
-          <Share2 className="w-5 h-5" />
+          <Share2 className="w-4 h-4" />
           Bagikan Simulasi
         </button>
       </header>
 
       {/* Inputs */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-        <div className="glass p-5 lg:p-8 rounded-3xl lg:rounded-[40px] border-2 border-primary/10 dark:border-white/5 space-y-4 group">
-           <div className="flex items-center gap-2 mb-2">
-              <DollarSign className="w-4 h-4 lg:w-5 lg:h-5 text-accent" />
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Harga Barang</label>
-           </div>
-           <input 
-              type="text" 
-              value={localHarga} 
-              onChange={e => handleChangeHarga(e.target.value)}
-              className="w-full bg-transparent text-2xl lg:text-3xl font-black text-primary dark:text-white outline-none focus:text-accent transition-colors"
-           />
-           <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Contoh: 1.500.000</p>
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="glass p-5 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2">
+            <DollarSign className="w-4 h-4 text-primary" />
+            <label className="text-xs font-semibold text-stone-500 dark:text-stone-400">Harga Barang</label>
+          </div>
+          <input
+            type="text"
+            value={localHarga}
+            onChange={e => handleChangeHarga(e.target.value)}
+            className="w-full bg-transparent text-2xl font-bold text-stone-900 dark:text-white tabular-nums outline-none border-b border-stone-200 dark:border-white/10 focus:border-primary pb-1 transition-colors"
+          />
+          <p className="text-[11px] text-stone-400">Contoh: 1.500.000</p>
         </div>
-        <div className="glass p-5 lg:p-8 rounded-3xl lg:rounded-[40px] border-2 border-primary/10 dark:border-white/5 space-y-4 group">
-           <div className="flex items-center gap-2 mb-2">
-              <Wallet className="w-4 h-4 lg:w-5 lg:h-5 text-accent" />
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Uang Muka (DP)</label>
-           </div>
-           <input 
-              type="text" 
-              value={localUangMuka} 
-              onChange={e => handleChangeDP(e.target.value)}
-              className="w-full bg-transparent text-2xl lg:text-3xl font-black text-primary dark:text-white outline-none focus:text-accent transition-colors"
-           />
-           <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">DP awal transaksi</p>
+
+        <div className="glass p-5 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2">
+            <Wallet className="w-4 h-4 text-primary" />
+            <label className="text-xs font-semibold text-stone-500 dark:text-stone-400">Uang Muka (DP)</label>
+          </div>
+          <input
+            type="text"
+            value={localUangMuka}
+            onChange={e => handleChangeDP(e.target.value)}
+            className="w-full bg-transparent text-2xl font-bold text-stone-900 dark:text-white tabular-nums outline-none border-b border-stone-200 dark:border-white/10 focus:border-primary pb-1 transition-colors"
+          />
+          <p className="text-[11px] text-stone-400">DP awal transaksi</p>
         </div>
-        <div className="glass p-5 lg:p-8 rounded-3xl lg:rounded-[40px] bg-primary text-white space-y-4 shadow-xl shadow-primary/20">
-           <div className="flex items-center gap-2 mb-2">
-              <TrendingUp className="w-4 h-4 lg:w-5 lg:h-5 text-accent" />
-              <label className="text-xs font-black text-white/50 uppercase tracking-widest">Total Pendanaan</label>
-           </div>
-           <h3 className="text-2xl lg:text-3xl font-black">{formatRupiah(pendanaan)}</h3>
-           <p className="text-xs font-bold text-white/40">Hasil: Harga - Uang Muka</p>
+
+        <div className="p-5 rounded-2xl bg-primary text-white space-y-2.5 flex flex-col justify-between">
+          <div className="flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-emerald-200" />
+            <span className="text-xs font-semibold text-emerald-100">Total Pendanaan</span>
+          </div>
+          <h3 className="text-2xl font-bold tabular-nums">{formatRupiah(pendanaan)}</h3>
+          <p className="text-[11px] text-emerald-100/80">Harga Barang − Uang Muka</p>
         </div>
       </section>
 
-      {/* Weekly Simulation */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-         <section className="space-y-6">
-            <h3 className="text-xl font-black flex items-center gap-2 text-primary dark:text-sky-400">
-              <Calendar className="w-6 h-6 text-accent" />
-              SIMULASI MINGGUAN (8X - 15X)
+      {/* Weekly & Monthly Tables */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <section className="glass rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-stone-200/80 dark:border-white/10 flex items-center gap-2">
+            <Calendar className="w-4 h-4 text-primary" />
+            <h3 className="text-sm font-semibold text-stone-900 dark:text-white">
+              Simulasi Mingguan (8X – 15X)
             </h3>
-            <div className="glass rounded-[40px] overflow-hidden overflow-x-auto">
-               <table className="w-full text-left min-w-[500px]">
-                  <thead className="bg-gray-50/50 dark:bg-white/5">
-                    <tr className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                      <th className="px-6 py-4">Tenor</th>
-                      <th className="px-6 py-4">Interest</th>
-                      <th className="px-6 py-4 text-accent">Cicilan/MGU</th>
-                      <th className="px-6 py-4">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                    {weeklyTenors.map((t, i) => (
-                      <tr key={i} className="hover:bg-gray-50/30 dark:hover:bg-white/5 transition-all font-bold">
-                        <td className="px-6 py-5 text-gray-900 dark:text-white text-xs">{t.label} <span className="text-[9px] text-gray-400 font-bold ml-1">{t.masa}</span></td>
-                        <td className="px-6 py-5 text-primary dark:text-sky-400 text-xs">{(t.interest * 100)}%</td>
-                        <td className="px-6 py-5 text-accent text-base font-black">{formatRupiah(calculateCicilan(pendanaan, t.interest, t.tenor))}</td>
-                        <td className="px-6 py-5 text-gray-500 dark:text-gray-400 text-xs">{formatRupiah(calculateTotal(pendanaan, t.interest))}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-               </table>
-            </div>
-         </section>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left min-w-[440px]">
+              <thead className="bg-stone-50 dark:bg-white/5 border-b border-stone-100 dark:border-white/5">
+                <tr className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">
+                  <th className="px-5 py-3">Tenor</th>
+                  <th className="px-5 py-3 text-right">Bunga</th>
+                  <th className="px-5 py-3 text-right">Cicilan/MGU</th>
+                  <th className="px-5 py-3 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 dark:divide-white/5">
+                {weeklyTenors.map((t, i) => (
+                  <tr key={i} className="hover:bg-stone-50/70 dark:hover:bg-white/5 transition-colors">
+                    <td className="px-5 py-3.5 text-sm font-medium text-stone-900 dark:text-white">
+                      {t.label} <span className="text-xs text-stone-400 ml-0.5">{t.masa}</span>
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-600 dark:text-stone-300 tabular-nums">
+                      {(t.interest * 100)}%
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-sm font-bold text-primary dark:text-emerald-400 tabular-nums">
+                      {formatRupiah(calculateCicilan(pendanaan, t.interest, t.tenor))}
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-500 dark:text-stone-400 tabular-nums">
+                      {formatRupiah(calculateTotal(pendanaan, t.interest))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-         <section className="space-y-6">
-            <h3 className="text-xl font-black flex items-center gap-2 text-primary dark:text-sky-400">
-              <Clock className="w-6 h-6 text-accent" />
-              SIMULASI BULANAN (4X - 10X)
+        <section className="glass rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-stone-200/80 dark:border-white/10 flex items-center gap-2">
+            <Clock className="w-4 h-4 text-primary" />
+            <h3 className="text-sm font-semibold text-stone-900 dark:text-white">
+              Simulasi Bulanan (4X – 10X)
             </h3>
-            <div className="glass rounded-[40px] overflow-hidden overflow-x-auto">
-               <table className="w-full text-left min-w-[500px]">
-                  <thead className="bg-gray-50/50 dark:bg-white/5">
-                    <tr className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                      <th className="px-6 py-4">Tenor</th>
-                      <th className="px-6 py-4">Interest</th>
-                      <th className="px-6 py-4 text-accent">Cicilan/Bulan</th>
-                      <th className="px-6 py-4">Total</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                    {monthlyTenors.map((t, i) => (
-                      <tr key={i} className="hover:bg-gray-50/30 dark:hover:bg-white/5 transition-all font-bold">
-                        <td className="px-6 py-5 text-gray-900 dark:text-white text-xs">{t.label} <span className="text-[9px] text-gray-400 font-bold ml-1">{t.masa}</span></td>
-                        <td className="px-6 py-5 text-primary dark:text-sky-400 text-xs">{(t.interest * 100)}%</td>
-                        <td className="px-6 py-5 text-accent text-base font-black">{formatRupiah(calculateCicilan(pendanaan, t.interest, t.tenor))}</td>
-                        <td className="px-6 py-5 text-gray-500 dark:text-gray-400 text-xs">{formatRupiah(calculateTotal(pendanaan, t.interest))}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-               </table>
-            </div>
-         </section>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left min-w-[440px]">
+              <thead className="bg-stone-50 dark:bg-white/5 border-b border-stone-100 dark:border-white/5">
+                <tr className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">
+                  <th className="px-5 py-3">Tenor</th>
+                  <th className="px-5 py-3 text-right">Bunga</th>
+                  <th className="px-5 py-3 text-right">Cicilan/Bulan</th>
+                  <th className="px-5 py-3 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-100 dark:divide-white/5">
+                {monthlyTenors.map((t, i) => (
+                  <tr key={i} className="hover:bg-stone-50/70 dark:hover:bg-white/5 transition-colors">
+                    <td className="px-5 py-3.5 text-sm font-medium text-stone-900 dark:text-white">
+                      {t.label} <span className="text-xs text-stone-400 ml-0.5">{t.masa}</span>
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-600 dark:text-stone-300 tabular-nums">
+                      {(t.interest * 100)}%
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-sm font-bold text-primary dark:text-emerald-400 tabular-nums">
+                      {formatRupiah(calculateCicilan(pendanaan, t.interest, t.tenor))}
+                    </td>
+                    <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-500 dark:text-stone-400 tabular-nums">
+                      {formatRupiah(calculateTotal(pendanaan, t.interest))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
 
       {/* Profit Analysis */}
-      <section className="space-y-6">
-         <h3 className="text-xl font-black flex items-center gap-2 text-primary dark:text-sky-400">
-            <TrendingUp className="w-6 h-6 text-accent" />
-            ANALISIS KEUNTUNGAN (PROFIT)
-         </h3>
-         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
-            <div className="glass p-5 lg:p-8 rounded-3xl lg:rounded-[40px] space-y-4 lg:space-y-6">
-               <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] border-b border-gray-100 dark:border-white/5 pb-3 lg:pb-4">Profit Mingguan</h4>
-               <div className="space-y-3 lg:space-y-4">
-                  {weeklyTenors.map((t, i) => (
-                    <div key={i} className="flex justify-between items-center bg-gray-50 dark:bg-white/5 p-3 lg:p-4 rounded-xl lg:rounded-2xl">
-                       <div>
-                          <p className="text-[9px] lg:text-[10px] font-bold text-gray-400 uppercase">{t.label}</p>
-                          <p className="font-bold text-sm lg:text-base text-gray-700 dark:text-white">{formatRupiah(calculateProfit(pendanaan, t.interest))}</p>
-                       </div>
-                       <div className="text-right">
-                          <p className="text-[9px] lg:text-[10px] font-bold text-success uppercase">Per Cicilan</p>
-                          <p className="font-black text-sm lg:text-base text-primary dark:text-sky-400">{formatRupiah(calculateProfit(pendanaan, t.interest) / t.tenor)}</p>
-                       </div>
-                    </div>
-                  ))}
-               </div>
+      <section className="space-y-4">
+        <h3 className="text-sm font-semibold text-stone-900 dark:text-white flex items-center gap-2">
+          <TrendingUp className="w-4 h-4 text-primary" />
+          Analisis Keuntungan (Profit)
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="glass p-5 rounded-2xl">
+            <h4 className="text-xs font-semibold text-stone-500 uppercase tracking-wider pb-3 border-b border-stone-100 dark:border-white/5">
+              Profit Mingguan
+            </h4>
+            <div className="divide-y divide-stone-100 dark:divide-white/5">
+              {weeklyTenors.map((t, i) => (
+                <div key={i} className="flex justify-between items-center py-3 first:pt-3 last:pb-0">
+                  <div>
+                    <p className="text-xs text-stone-500">{t.label}</p>
+                    <p className="font-semibold text-sm text-stone-900 dark:text-white tabular-nums">
+                      {formatRupiah(calculateProfit(pendanaan, t.interest))}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[11px] text-stone-400">Per Cicilan</p>
+                    <p className="font-bold text-sm text-primary dark:text-emerald-400 tabular-nums">
+                      {formatRupiah(calculateProfit(pendanaan, t.interest) / t.tenor)}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="glass p-5 lg:p-8 rounded-3xl lg:rounded-[40px] space-y-4 lg:space-y-6">
-               <h4 className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] border-b border-gray-100 dark:border-white/5 pb-3 lg:pb-4">Profit Bulanan</h4>
-               <div className="space-y-3 lg:space-y-4">
-                  {monthlyTenors.map((t, i) => (
-                    <div key={i} className="flex justify-between items-center bg-gray-50 dark:bg-white/5 p-3 lg:p-4 rounded-xl lg:rounded-2xl">
-                       <div>
-                          <p className="text-[9px] lg:text-[10px] font-bold text-gray-400 uppercase">{t.label}</p>
-                          <p className="font-bold text-sm lg:text-base text-gray-700 dark:text-white">{formatRupiah(calculateProfit(pendanaan, t.interest))}</p>
-                       </div>
-                       <div className="text-right">
-                          <p className="text-[9px] lg:text-[10px] font-bold text-success uppercase">Per Cicilan</p>
-                          <p className="font-black text-sm lg:text-base text-primary dark:text-sky-400">{formatRupiah(calculateProfit(pendanaan, t.interest) / t.tenor)}</p>
-                       </div>
-                    </div>
-                  ))}
-               </div>
+          </div>
+
+          <div className="glass p-5 rounded-2xl">
+            <h4 className="text-xs font-semibold text-stone-500 uppercase tracking-wider pb-3 border-b border-stone-100 dark:border-white/5">
+              Profit Bulanan
+            </h4>
+            <div className="divide-y divide-stone-100 dark:divide-white/5">
+              {monthlyTenors.map((t, i) => (
+                <div key={i} className="flex justify-between items-center py-3 first:pt-3 last:pb-0">
+                  <div>
+                    <p className="text-xs text-stone-500">{t.label}</p>
+                    <p className="font-semibold text-sm text-stone-900 dark:text-white tabular-nums">
+                      {formatRupiah(calculateProfit(pendanaan, t.interest))}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[11px] text-stone-400">Per Cicilan</p>
+                    <p className="font-bold text-sm text-primary dark:text-emerald-400 tabular-nums">
+                      {formatRupiah(calculateProfit(pendanaan, t.interest) / t.tenor)}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-         </div>
+          </div>
+        </div>
       </section>
 
       {showShareModal && (
-        <SimulasiShareCard 
+        <SimulasiShareCard
           harga={harga}
           uangMuka={uangMuka}
           pendanaan={pendanaan}

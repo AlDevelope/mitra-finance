@@ -129,22 +129,22 @@ const LaporanPage: React.FC = () => {
       </header>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="glass p-5 rounded-3xl">
+        <div className="glass p-5 rounded-2xl">
           <div className="p-2 bg-primary/10 text-primary rounded-xl w-fit mb-3"><Wallet className="w-5 h-5" /></div>
           <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Piutang Aktif</p>
           <p className="text-xl font-bold mt-1">{formatRupiah(stats.piutangAktif)}</p>
         </div>
-        <div className="glass p-5 rounded-3xl">
+        <div className="glass p-5 rounded-2xl">
           <div className="p-2 bg-green-100 text-green-600 rounded-xl w-fit mb-3"><CheckCircle2 className="w-5 h-5" /></div>
           <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Sudah Tertagih</p>
           <p className="text-xl font-bold mt-1">{formatRupiah(stats.sudahTertagih)}</p>
         </div>
-        <div className="glass p-5 rounded-3xl">
+        <div className="glass p-5 rounded-2xl">
           <div className="p-2 bg-accent/10 text-accent rounded-xl w-fit mb-3"><TrendingUp className="w-5 h-5" /></div>
           <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Nilai Pembiayaan</p>
           <p className="text-xl font-bold mt-1">{formatRupiah(stats.nilaiPembiayaan)}</p>
         </div>
-        <div className="glass p-5 rounded-3xl">
+        <div className="glass p-5 rounded-2xl">
           <div className="p-2 bg-red-100 text-red-600 rounded-xl w-fit mb-3"><AlertTriangle className="w-5 h-5" /></div>
           <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Rasio Menunggak</p>
           <p className="text-xl font-bold mt-1 text-danger">{stats.rasioMenunggak}%</p>
@@ -152,7 +152,7 @@ const LaporanPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="glass p-6 rounded-3xl">
+        <div className="glass p-6 rounded-2xl">
           <h3 className="font-bold mb-5 flex items-center gap-2"><Users className="w-5 h-5 text-primary" /> Komposisi Status</h3>
           <div className="space-y-4">
             {statusBars.map(b => (
@@ -169,7 +169,7 @@ const LaporanPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="glass p-6 rounded-3xl flex flex-col justify-center">
+        <div className="glass p-6 rounded-2xl flex flex-col justify-center">
           <h3 className="font-bold mb-5 flex items-center gap-2"><BarChart3 className="w-5 h-5 text-accent" /> Ringkasan</h3>
           <div className="grid grid-cols-2 gap-4">
             <div>

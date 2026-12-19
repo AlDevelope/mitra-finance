@@ -105,7 +105,7 @@ const NotificationsPage: React.FC = () => {
           {notifications.some(n => !n.is_read) && (
             <button 
               onClick={markAllAsRead}
-              className="px-6 py-4 bg-white dark:bg-slate-900 border border-gray-100 dark:border-white/5 rounded-2xl text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 hover:bg-gray-50 transition-all flex items-center gap-2"
+              className="px-6 py-4 bg-white dark:bg-[#1A1D21] border border-gray-100 dark:border-white/5 rounded-2xl text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 hover:bg-gray-50 transition-all flex items-center gap-2"
             >
               <Check className="w-4 h-4" /> Tandai Semua Dibaca
             </button>
@@ -115,13 +115,13 @@ const NotificationsPage: React.FC = () => {
 
       <div className="space-y-4">
         {loading ? (
-          <div className="glass p-20 rounded-[40px] flex flex-col items-center justify-center gap-4">
+          <div className="glass p-20 rounded-2xl flex flex-col items-center justify-center gap-4">
              <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
              <p className="text-gray-400 font-bold uppercase tracking-widest text-[10px]">Sinkronisasi data...</p>
           </div>
         ) : notifications.length === 0 ? (
-          <div className="glass p-20 rounded-[40px] flex flex-col items-center justify-center text-center">
-             <div className="w-24 h-24 bg-gray-50 dark:bg-white/5 rounded-[40px] flex items-center justify-center mb-6">
+          <div className="glass p-20 rounded-2xl flex flex-col items-center justify-center text-center">
+             <div className="w-24 h-24 bg-gray-50 dark:bg-white/5 rounded-2xl flex items-center justify-center mb-6">
                 <Bell className="w-10 h-10 text-gray-300 dark:text-gray-700" />
              </div>
              <h3 className="text-xl font-bold text-gray-400">Belum Ada Aktivitas</h3>
@@ -136,7 +136,7 @@ const NotificationsPage: React.FC = () => {
                 animate={{ opacity: 1, x: 0 }}
                 key={notif.id} 
                 className={cn(
-                  "glass p-4 rounded-3xl flex items-start gap-4 group transition-all duration-300 border-l-4",
+                  "glass p-4 rounded-2xl flex items-start gap-4 group transition-all duration-300 border-l-4",
                   !notif.is_read ? "border-l-primary bg-primary/5" : "border-l-transparent",
                   notif.type === NotificationType.SUCCESS && !notif.is_read ? "border-l-success" : "",
                   notif.type === NotificationType.ERROR && !notif.is_read ? "border-l-danger" : ""

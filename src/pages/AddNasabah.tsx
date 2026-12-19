@@ -78,7 +78,7 @@ const AddNasabah: React.FC = () => {
       </header>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <section className="glass p-8 rounded-[40px] space-y-6">
+        <section className="glass p-8 rounded-2xl space-y-6">
            <h3 className="text-lg font-bold flex items-center gap-2 mb-2">
              <User className="w-5 h-5 text-accent" />
              Identitas & Barang
@@ -111,7 +111,7 @@ const AddNasabah: React.FC = () => {
            </div>
         </section>
 
-        <section className="glass p-8 rounded-[40px] space-y-6">
+        <section className="glass p-8 rounded-2xl space-y-6">
            <h3 className="text-lg font-bold flex items-center gap-2 mb-2">
              <Wallet className="w-5 h-5 text-accent" />
              Skema Angsuran
@@ -181,7 +181,7 @@ const AddNasabah: React.FC = () => {
            </div>
         </section>
 
-        <section className="glass p-8 rounded-[40px] space-y-6">
+        <section className="glass p-8 rounded-2xl space-y-6">
            <h3 className="text-lg font-bold flex items-center gap-2 mb-2">
              <FileText className="w-5 h-5 text-accent" />
              Catatan Tambahan
@@ -197,7 +197,7 @@ const AddNasabah: React.FC = () => {
         <button 
           type="submit" 
           disabled={loading}
-          className="w-full bg-primary text-white py-5 rounded-[24px] font-bold shadow-xl shadow-primary/20 flex items-center justify-center gap-3 hover:bg-primary-light transition-all active:scale-[0.98] disabled:opacity-50"
+          className="w-full bg-primary text-white py-5 rounded-xl font-bold shadow-sm flex items-center justify-center gap-3 hover:bg-primary-light transition-all active:scale-[0.98] disabled:opacity-50"
         >
           {loading ? 'Daftarkan...' : <><Save className="w-6 h-6" /> Daftarkan Nasabah</>}
         </button>

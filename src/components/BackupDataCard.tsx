@@ -25,7 +25,7 @@ export const BackupDataCard: React.FC = () => {
   };
 
   return (
-    <section className="glass p-8 rounded-[40px] border-2 border-emerald-50/50">
+    <section className="glass p-8 rounded-2xl border-2 border-emerald-50/50">
       <div className="flex items-center gap-3 mb-6">
         <div className="p-3 bg-emerald-100 text-emerald-600 rounded-2xl">
           <DatabaseBackup className="w-6 h-6" />
@@ -47,7 +47,7 @@ export const BackupDataCard: React.FC = () => {
           <button
             onClick={() => runExport('json')}
             disabled={busy !== null}
-            className="py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+            className="py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
           >
             <FileJson className="w-5 h-5" />
             {busy === 'json' ? 'Menyiapkan...' : 'Backup JSON'}
@@ -55,7 +55,7 @@ export const BackupDataCard: React.FC = () => {
           <button
             onClick={() => runExport('excel')}
             disabled={busy !== null}
-            className="py-4 bg-emerald-600 text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-emerald-600/20 disabled:opacity-50"
+            className="py-4 bg-emerald-600 text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
           >
             <FileSpreadsheet className="w-5 h-5" />
             {busy === 'excel' ? 'Menyiapkan...' : 'Export Excel'}

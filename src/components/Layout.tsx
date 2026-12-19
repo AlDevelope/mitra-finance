@@ -25,10 +25,9 @@ export const Layout: React.FC = () => {
         const scrollTop = mainRef.current.scrollTop;
         const lastScrollTop = scrollPosRef.current;
         const scrollDelta = scrollTop - lastScrollTop;
-        
-        setScrolled(scrollTop > 20);
-        
-        // Hide on scroll down, show on scroll up (with a threshold)
+
+        setScrolled(scrollTop > 12);
+
         if (Math.abs(scrollDelta) > 10) {
           if (scrollTop > lastScrollTop && scrollTop > 150) {
             setShowNavbar(false);
@@ -46,13 +45,13 @@ export const Layout: React.FC = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setShowNavbar(true); // Always show on route change
+    setShowNavbar(true);
   }, [location]);
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-bg-dark">
-        <div className="w-16 h-16 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
+      <div className="flex items-center justify-center h-screen bg-[#F7F6F2] dark:bg-[#111315]">
+        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -68,93 +67,114 @@ export const Layout: React.FC = () => {
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
   return (
-    <div className="flex h-screen bg-[#F8FAFC] dark:bg-[#0A1628] overflow-hidden transition-colors duration-300">
+    <div className="flex h-screen bg-[#F7F6F2] dark:bg-[#111315] overflow-hidden transition-colors duration-200">
       {/* Desktop Sidebar */}
       <div className="hidden xl:block">
         <Sidebar onClose={() => {}} />
       </div>
 
       {/* Mobile/Tablet Drawer */}
-      <div className={`fixed inset-0 z-50 xl:hidden transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={toggleMobileMenu} />
-        <div className={`absolute left-0 top-0 bottom-0 w-72 bg-bg-dark transition-transform duration-300 ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <div
+        className={`fixed inset-0 z-50 xl:hidden transition-opacity duration-200 ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="absolute inset-0 bg-stone-950/40" onClick={toggleMobileMenu} />
+        <div
+          className={`absolute left-0 top-0 bottom-0 w-64 bg-[#F1EFEA] dark:bg-[#16181C] transition-transform duration-200 ease-out ${
+            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
           <Sidebar onClose={toggleMobileMenu} />
-          <button onClick={toggleMobileMenu} className="absolute top-4 -right-12 w-10 h-10 bg-accent text-white rounded-full flex items-center justify-center shadow-lg">
-            <X className="w-6 h-6" />
+          <button
+            onClick={toggleMobileMenu}
+            aria-label="Tutup menu"
+            className="absolute top-4 -right-12 w-10 h-10 bg-white dark:bg-[#1A1D21] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 rounded-lg flex items-center justify-center shadow-sm"
+          >
+            <X className="w-5 h-5" />
           </button>
         </div>
       </div>
 
       <main ref={mainRef} className="flex-1 xl:ml-64 overflow-y-auto relative h-screen custom-scrollbar">
         {/* Mobile Header */}
-        <div className={cn(
-          "xl:hidden sticky top-0 z-30 transition-all duration-300 p-3 px-6 flex items-center justify-between",
-          scrolled 
-            ? "bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-gray-100/50 dark:border-slate-800/50 py-2 shadow-sm" 
-            : "bg-white/95 dark:bg-slate-900/95 border-b border-transparent py-4"
-        )}>
-           <div className="flex items-center gap-3">
-              <img src="/logo.png" alt="Logo" className="w-10 h-10 object-contain rounded-xl" onError={(e) => {
-                // Fallback if logo.png doesn't exist
+        <div
+          className={cn(
+            "xl:hidden sticky top-0 z-30 transition-colors duration-150 px-4 py-3 flex items-center justify-between bg-[#F7F6F2]/95 dark:bg-[#111315]/95",
+            scrolled ? "border-b border-stone-200 dark:border-white/10" : "border-b border-transparent"
+          )}
+        >
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/logo.png"
+              alt="Logo"
+              className="w-8 h-8 object-contain rounded-lg"
+              onError={(e) => {
                 (e.target as HTMLImageElement).src = settings?.logo_url || '';
                 if (!settings?.logo_url) {
-                   (e.target as HTMLImageElement).style.display = 'none';
-                   (e.target as HTMLImageElement).parentElement?.querySelector('.logo-fallback')?.classList.remove('hidden');
+                  (e.target as HTMLImageElement).style.display = 'none';
+                  (e.target as HTMLImageElement).parentElement?.querySelector('.logo-fallback')?.classList.remove('hidden');
                 }
-              }} />
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 logo-fallback hidden">
-                <Building2 className="w-6 h-6 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-black text-primary leading-tight text-[11px] md:text-sm">Mitra Finance 99</span>
-                <span className="text-[7px] md:text-[8px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Digital System</span>
-              </div>
-           </div>
-           <button onClick={toggleMobileMenu} className="p-2.5 bg-gray-50 text-gray-500 rounded-2xl hover:bg-gray-100 active:scale-95 transition-all">
-             <Menu className="w-6 h-6" />
-           </button>
+              }}
+            />
+            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center logo-fallback hidden">
+              <Building2 className="w-4 h-4 text-white" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-bold text-stone-900 dark:text-white leading-tight text-sm">
+                Mitra Finance 99
+              </span>
+              <span className="text-[10px] font-medium text-stone-500 dark:text-stone-400">
+                Sistem Keuangan
+              </span>
+            </div>
+          </div>
+          <button
+            onClick={toggleMobileMenu}
+            aria-label="Buka menu navigasi"
+            className="w-11 h-11 bg-white dark:bg-[#1A1D21] border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 rounded-lg flex items-center justify-center hover:bg-stone-50 dark:hover:bg-white/5 transition-colors"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
         </div>
 
-        <div className="max-w-7xl mx-auto p-4 md:p-10 pb-28 xl:pb-10">
+        <div className="max-w-6xl mx-auto px-4 py-5 md:px-8 md:py-8 pb-24 xl:pb-10">
           <Outlet />
         </div>
 
         {/* Mobile Bottom Bar */}
         <AnimatePresence>
           {showNavbar && (
-            <motion.div 
-              initial={{ y: 50, opacity: 0 }}
+            <motion.nav
+              initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 50, opacity: 0 }}
-              transition={{ 
-                type: 'spring', 
-                damping: 20, 
-                stiffness: 150,
-                opacity: { duration: 0.2 }
-              }}
-              className="xl:hidden fixed bottom-6 left-6 right-6 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/20 dark:border-white/5 px-6 py-2 flex justify-between items-center rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden"
+              exit={{ y: 24, opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#16181C] border-t border-stone-200 dark:border-white/10 px-2 py-1.5 grid grid-cols-4 gap-1"
             >
-               <div className="absolute inset-0 bg-white/40 dark:bg-slate-900/40 pointer-events-none" />
-               {[
-                 { icon: LayoutDashboard, path: '/dashboard' },
-                 { icon: Users, path: '/nasabah' },
-                 { icon: Wallet, path: '/keuangan' },
-                 { icon: Home, path: '/kosanku' }
-               ].map((item, i) => (
-                 <NavLink 
-                   key={i} 
-                   to={item.path} 
-                   className={({ isActive }) => cn(
-                     "relative z-10 p-3 rounded-2xl transition-all duration-300",
-                     isActive 
-                       ? "bg-accent text-white shadow-xl shadow-accent/20 scale-110" 
-                       : "text-gray-400 dark:text-gray-500 hover:text-primary dark:hover:text-white"
-                   )}
-                 >
-                   <item.icon className="w-5 h-5 md:w-6 md:h-6" />
-                 </NavLink>
-               ))}
-            </motion.div>
+              {[
+                { icon: LayoutDashboard, label: 'Ringkasan', path: '/dashboard' },
+                { icon: Users, label: 'Nasabah', path: '/nasabah' },
+                { icon: Wallet, label: 'Keuangan', path: '/keuangan' },
+                { icon: Home, label: 'Kosanku', path: '/kosanku' },
+              ].map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={({ isActive }) =>
+                    cn(
+                      "flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors",
+                      isActive
+                        ? "text-primary dark:text-emerald-400 bg-primary/8 dark:bg-emerald-500/10 font-semibold"
+                        : "text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white"
+                    )
+                  }
+                >
+                  <item.icon className="w-4 h-4" />
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </motion.nav>
           )}
         </AnimatePresence>
       </main>

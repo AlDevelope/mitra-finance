@@ -187,7 +187,7 @@ const DokumenPage: React.FC = () => {
         <p>Foto dikompres seminimal mungkin dan hanya disimpan <b>sementara</b>. Begitu status nasabah menjadi <b>LUNAS</b>, dokumennya otomatis dihapus. Fitur ini bersifat opsional.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="glass p-6 rounded-3xl space-y-4">
+      <form onSubmit={handleSubmit} className="glass p-6 rounded-2xl space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">Nasabah</label>
@@ -245,7 +245,7 @@ const DokumenPage: React.FC = () => {
         </button>
       </form>
 
-      <div className="glass p-6 rounded-3xl">
+      <div className="glass p-6 rounded-2xl">
         <h3 className="font-bold mb-4">Dokumen Tersimpan</h3>
         {rows.length === 0 ? (
           <div className="flex items-center gap-2 text-sm text-gray-400">
