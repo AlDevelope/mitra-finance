@@ -25,21 +25,21 @@ export const BackupDataCard: React.FC = () => {
   };
 
   return (
-    <section className="glass p-8 rounded-2xl border-2 border-emerald-50/50">
-      <div className="flex items-center gap-3 mb-6">
-        <div className="p-3 bg-emerald-100 text-emerald-600 rounded-2xl">
-          <DatabaseBackup className="w-6 h-6" />
+    <section className="glass p-6 rounded-2xl">
+      <div className="flex items-center gap-3 mb-5">
+        <div className="p-2.5 bg-primary/10 text-primary dark:text-violet-300 rounded-xl">
+          <DatabaseBackup className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-xl font-bold">Backup &amp; Cadangan Data</h3>
-          <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">Unduh Salinan Data</p>
+          <h3 className="text-lg font-bold text-stone-900 dark:text-white">Backup &amp; Cadangan Data</h3>
+          <p className="text-xs text-stone-500">Unduh salinan data aplikasi</p>
         </div>
       </div>
 
       <div className="space-y-4">
-        <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
-          <p className="text-xs text-emerald-700/80 leading-relaxed">
-            Unduh seluruh data (nasabah, riwayat cicilan, log angsuran, kosanku, keuangan, dan pengaturan) sebagai cadangan. Proses ini hanya membaca data dan <span className="font-bold">tidak mengubah apa pun</span> di database.
+        <div className="p-4 bg-stone-50 dark:bg-white/5 rounded-xl border border-stone-200/80 dark:border-white/10">
+          <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+            Unduh seluruh data (nasabah, riwayat cicilan, log angsuran, kosanku, keuangan, dan pengaturan) sebagai cadangan. Proses ini hanya membaca data dan <span className="font-semibold">tidak mengubah apa pun</span> di database.
           </p>
         </div>
 
@@ -47,17 +47,17 @@ export const BackupDataCard: React.FC = () => {
           <button
             onClick={() => runExport('json')}
             disabled={busy !== null}
-            className="py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
+            className="py-3 bg-primary hover:bg-primary-light text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            <FileJson className="w-5 h-5" />
+            <FileJson className="w-4 h-4" />
             {busy === 'json' ? 'Menyiapkan...' : 'Backup JSON'}
           </button>
           <button
             onClick={() => runExport('excel')}
             disabled={busy !== null}
-            className="py-4 bg-emerald-600 text-white rounded-xl font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-xs disabled:opacity-50"
+            className="py-3 bg-accent hover:bg-primary text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            <FileSpreadsheet className="w-5 h-5" />
+            <FileSpreadsheet className="w-4 h-4" />
             {busy === 'excel' ? 'Menyiapkan...' : 'Export Excel'}
           </button>
         </div>

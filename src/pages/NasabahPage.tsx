@@ -127,21 +127,21 @@ const NasabahPage: React.FC = () => {
             <button
               onClick={() => setShowDeleteAllModal(true)}
               disabled={isDeletingAll}
-              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm text-danger bg-white dark:bg-[#1A1D21] border border-red-200 dark:border-red-500/20 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors flex items-center justify-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm text-danger bg-white dark:bg-[#1B1A24] border border-red-200 dark:border-red-500/20 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors flex items-center justify-center gap-1.5"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Hapus Semua
             </button>
             <Link
               to="/import"
-              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm bg-white dark:bg-[#1A1D21] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm bg-white dark:bg-[#1B1A24] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5"
             >
               <FileSpreadsheet className="w-4 h-4" />
               Import
             </Link>
             <button
               onClick={handleExport}
-              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm bg-white dark:bg-[#1A1D21] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm bg-white dark:bg-[#1B1A24] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5"
             >
               <Download className="w-4 h-4" />
               Export
@@ -164,7 +164,7 @@ const NasabahPage: React.FC = () => {
           <input
             type="text"
             placeholder="Cari nama nasabah atau barang..."
-            className="w-full pl-10 pr-3.5 py-2 bg-stone-50 dark:bg-[#20242A] border border-stone-200/80 dark:border-white/10 rounded-xl focus:border-primary focus:bg-white dark:focus:bg-[#20242A] transition-colors outline-none text-sm"
+            className="w-full pl-10 pr-3.5 py-2 bg-stone-50 dark:bg-[#22202D] border border-stone-200/80 dark:border-white/10 rounded-xl focus:border-primary focus:bg-white dark:focus:bg-[#22202D] transition-colors outline-none text-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -175,7 +175,7 @@ const NasabahPage: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="w-full md:w-auto pl-8 pr-7 py-2 bg-stone-50 dark:bg-[#20242A] border border-stone-200/80 dark:border-white/10 rounded-xl focus:border-primary transition-colors outline-none text-xs md:text-sm font-medium text-stone-700 dark:text-stone-200 appearance-none cursor-pointer"
+            className="w-full md:w-auto pl-8 pr-7 py-2 bg-stone-50 dark:bg-[#22202D] border border-stone-200/80 dark:border-white/10 rounded-xl focus:border-primary transition-colors outline-none text-xs md:text-sm font-medium text-stone-700 dark:text-stone-200 appearance-none cursor-pointer"
           >
             <option value="nama_asc">Nama (A-Z)</option>
             <option value="nama_desc">Nama (Z-A)</option>
@@ -195,7 +195,7 @@ const NasabahPage: React.FC = () => {
                 className={cn(
                   "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap",
                   filterStatus === s
-                    ? "bg-white dark:bg-[#20242A] text-stone-900 dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                    ? "bg-white dark:bg-[#22202D] text-stone-900 dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                     : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-white"
                 )}
               >
@@ -211,7 +211,7 @@ const NasabahPage: React.FC = () => {
               className={cn(
                 "p-1.5 rounded-lg transition-colors",
                 view === 'grid'
-                  ? "bg-white dark:bg-[#20242A] text-stone-900 dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                  ? "bg-white dark:bg-[#22202D] text-stone-900 dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                   : "text-stone-500 dark:text-stone-400"
               )}
             >
@@ -223,7 +223,7 @@ const NasabahPage: React.FC = () => {
               className={cn(
                 "p-1.5 rounded-lg transition-colors",
                 view === 'list'
-                  ? "bg-white dark:bg-[#20242A] text-stone-900 dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                  ? "bg-white dark:bg-[#22202D] text-stone-900 dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                   : "text-stone-500 dark:text-stone-400"
               )}
             >

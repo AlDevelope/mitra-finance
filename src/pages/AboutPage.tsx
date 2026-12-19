@@ -27,12 +27,12 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] dark:bg-[#111315] text-stone-900 dark:text-stone-100 font-sans">
-      <nav className="sticky top-0 z-40 bg-[#F7F6F2]/95 dark:bg-[#111315]/95 border-b border-stone-200 dark:border-white/10 px-6 py-4">
+    <div className="min-h-screen bg-[#F8F7FA] dark:bg-[#121118] text-stone-900 dark:text-stone-100 font-sans">
+      <nav className="sticky top-0 z-40 bg-[#F8F7FA]/95 dark:bg-[#121118]/95 border-b border-stone-200 dark:border-white/10 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-primary dark:hover:text-emerald-400 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-primary dark:hover:text-violet-300 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Kembali ke Login
@@ -49,7 +49,7 @@ export const AboutPage: React.FC = () => {
       <main className="py-14 md:py-20 px-6 max-w-5xl mx-auto space-y-20">
         {/* Hero */}
         <section className="max-w-2xl space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary dark:text-emerald-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary dark:text-violet-300">
             Mitra Finance 99
           </p>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.15] text-stone-900 dark:text-white">
@@ -108,7 +108,7 @@ export const AboutPage: React.FC = () => {
                 key={idx}
                 className="glass p-6 rounded-2xl space-y-2.5"
               >
-                <div className="flex items-center gap-2.5 text-primary dark:text-emerald-400">
+                <div className="flex items-center gap-2.5 text-primary dark:text-violet-300">
                   <feature.icon className="w-5 h-5" />
                   <h3 className="text-base font-semibold text-stone-900 dark:text-white">
                     {feature.title}

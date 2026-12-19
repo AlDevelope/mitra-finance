@@ -133,7 +133,7 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-5 bg-[#F7F6F2] dark:bg-[#111315] text-stone-900 dark:text-stone-100">
+    <div className="min-h-screen flex flex-col items-center justify-center p-5 bg-[#F8F7FA] dark:bg-[#121118] text-stone-900 dark:text-stone-100">
       <div className="w-full max-w-[400px] space-y-6">
         <div className="flex flex-col items-center text-center">
           <img
@@ -161,7 +161,7 @@ const LoginPage: React.FC = () => {
             type="button"
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="w-full bg-white dark:bg-[#20242A] text-stone-700 dark:text-stone-100 py-2.5 px-4 rounded-xl text-sm font-semibold border border-stone-200 dark:border-white/10 flex items-center justify-center gap-2.5 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+            className="w-full bg-white dark:bg-[#22202D] text-stone-700 dark:text-stone-100 py-2.5 px-4 rounded-xl text-sm font-semibold border border-stone-200 dark:border-white/10 flex items-center justify-center gap-2.5 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
           >
             <Chrome className="w-4 h-4 text-primary" />
             Masuk dengan Google
@@ -184,7 +184,7 @@ const LoginPage: React.FC = () => {
                   type="email"
                   required
                   placeholder="admin@mitrafinance99.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50/70 dark:bg-[#20242A] border border-stone-200 dark:border-white/10 rounded-xl focus:border-primary focus:bg-white dark:focus:bg-[#20242A] transition-colors outline-none text-sm"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-stone-50/70 dark:bg-[#22202D] border border-stone-200 dark:border-white/10 rounded-xl focus:border-primary focus:bg-white dark:focus:bg-[#22202D] transition-colors outline-none text-sm"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -201,7 +201,7 @@ const LoginPage: React.FC = () => {
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-10 py-2.5 bg-stone-50/70 dark:bg-[#20242A] border border-stone-200 dark:border-white/10 rounded-xl focus:border-primary focus:bg-white dark:focus:bg-[#20242A] transition-colors outline-none text-sm"
+                  className="w-full pl-10 pr-10 py-2.5 bg-stone-50/70 dark:bg-[#22202D] border border-stone-200 dark:border-white/10 rounded-xl focus:border-primary focus:bg-white dark:focus:bg-[#22202D] transition-colors outline-none text-sm"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
@@ -235,7 +235,7 @@ const LoginPage: React.FC = () => {
         <div className="text-center">
           <Link
             to="/about"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-primary dark:hover:text-emerald-400 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-primary dark:hover:text-violet-300 transition-colors"
           >
             Tentang Mitra Finance 99
             <ArrowRight className="w-3.5 h-3.5" />

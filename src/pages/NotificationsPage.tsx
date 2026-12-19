@@ -105,7 +105,7 @@ const NotificationsPage: React.FC = () => {
           {notifications.some(n => !n.is_read) && (
             <button 
               onClick={markAllAsRead}
-              className="px-6 py-4 bg-white dark:bg-[#1A1D21] border border-gray-100 dark:border-white/5 rounded-2xl text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 hover:bg-gray-50 transition-all flex items-center gap-2"
+              className="px-6 py-4 bg-white dark:bg-[#1B1A24] border border-gray-100 dark:border-white/5 rounded-2xl text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-gray-400 hover:bg-gray-50 transition-all flex items-center gap-2"
             >
               <Check className="w-4 h-4" /> Tandai Semua Dibaca
             </button>

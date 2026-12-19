@@ -192,8 +192,8 @@ const Dashboard: React.FC = () => {
   ];
 
   const pieData = [
-    { name: 'Aktif', value: activeNasabah, color: '#0F5132' },
-    { name: 'Lunas', value: lunasNasabah, color: '#52B788' },
+    { name: 'Aktif', value: activeNasabah, color: '#7E60D6' },
+    { name: 'Lunas', value: lunasNasabah, color: '#16A34A' },
   ];
 
   const barData = [
@@ -251,7 +251,7 @@ const Dashboard: React.FC = () => {
             <p
               className={cn(
                 "text-2xl md:text-[26px] font-bold tracking-tight tabular-nums mt-1.5 truncate",
-                item.emphasis ? "text-primary dark:text-emerald-400" : "text-stone-900 dark:text-white"
+                item.emphasis ? "text-primary dark:text-violet-300" : "text-stone-900 dark:text-white"
               )}
             >
               {formatRupiah(item.value)}
@@ -289,7 +289,7 @@ const Dashboard: React.FC = () => {
             <select
               value={chartType}
               onChange={(e) => setChartType(e.target.value as any)}
-              className="px-3 py-1.5 bg-stone-50 dark:bg-[#20242A] border border-stone-200 dark:border-white/10 rounded-lg text-xs font-medium text-stone-700 dark:text-stone-200 outline-none"
+              className="px-3 py-1.5 bg-stone-50 dark:bg-[#22202D] border border-stone-200 dark:border-white/10 rounded-lg text-xs font-medium text-stone-700 dark:text-stone-200 outline-none"
             >
               <option value="keuangan">Uang Cash, Neo &amp; Dipinjam</option>
               <option value="properti">Aset Properti &amp; Stokbit</option>
@@ -302,8 +302,8 @@ const Dashboard: React.FC = () => {
               <AreaChart data={getActiveChartData()} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0F5132" stopOpacity={0.2} />
-                    <stop offset="95%" stopColor="#0F5132" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#7E60D6" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="#7E60D6" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorKenaikan" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#15803D" stopOpacity={0.2} />
@@ -327,7 +327,7 @@ const Dashboard: React.FC = () => {
                   content={({ active, payload, label }) => {
                     if (active && payload && payload.length) {
                       return (
-                        <div className="bg-white dark:bg-[#1A1D21] p-3 rounded-xl shadow-md border border-stone-200 dark:border-white/10">
+                        <div className="bg-white dark:bg-[#1B1A24] p-3 rounded-xl shadow-md border border-stone-200 dark:border-white/10">
                           <p className="text-[11px] font-medium text-stone-500 mb-1.5">{label}</p>
                           {payload.map((entry: any, index: number) => (
                             <p key={index} className="text-xs font-bold tabular-nums" style={{ color: entry.color || entry.stroke }}>
@@ -346,7 +346,7 @@ const Dashboard: React.FC = () => {
                     <Area type="monotone" dataKey="Penurunan" stroke="#B91C1C" fillOpacity={1} fill="url(#colorPenurunan)" strokeWidth={2} />
                   </>
                 ) : (
-                  <Area type="monotone" dataKey="value" stroke="#0F5132" name="Jumlah" fillOpacity={1} fill="url(#colorValue)" strokeWidth={2} />
+                  <Area type="monotone" dataKey="value" stroke="#7E60D6" name="Jumlah" fillOpacity={1} fill="url(#colorValue)" strokeWidth={2} />
                 )}
               </AreaChart>
             </ResponsiveContainer>
@@ -418,11 +418,11 @@ const Dashboard: React.FC = () => {
                   tick={{ fontSize: 12, fontWeight: 500, fill: '#57534E' }}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(15, 81, 50, 0.04)' }}
+                  cursor={{ fill: 'rgba(126, 96, 214, 0.06)' }}
                   content={({ active, payload }) => {
                     if (active && payload && payload.length) {
                       return (
-                        <div className="bg-white dark:bg-[#1A1D21] p-3 rounded-xl shadow-md border border-stone-200 dark:border-white/10">
+                        <div className="bg-white dark:bg-[#1B1A24] p-3 rounded-xl shadow-md border border-stone-200 dark:border-white/10">
                           <p className="text-[11px] font-medium text-stone-500 mb-0.5">{payload[0].payload.name}</p>
                           <p className="text-sm font-bold text-primary tabular-nums">{formatRupiah(payload[0].value as number)}</p>
                         </div>
@@ -431,7 +431,7 @@ const Dashboard: React.FC = () => {
                     return null;
                   }}
                 />
-                <Bar dataKey="value" fill="#0F5132" radius={[0, 6, 6, 0]} barSize={20} />
+                <Bar dataKey="value" fill="#7E60D6" radius={[0, 6, 6, 0]} barSize={20} />
               </BarChart>
             </ResponsiveContainer>
           </div>

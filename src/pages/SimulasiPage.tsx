@@ -121,11 +121,11 @@ const SimulasiPage: React.FC = () => {
 
         <div className="p-5 rounded-2xl bg-primary text-white space-y-2.5 flex flex-col justify-between">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-emerald-200" />
-            <span className="text-xs font-semibold text-emerald-100">Total Pendanaan</span>
+            <TrendingUp className="w-4 h-4 text-violet-200" />
+            <span className="text-xs font-semibold text-violet-100">Total Pendanaan</span>
           </div>
           <h3 className="text-2xl font-bold tabular-nums">{formatRupiah(pendanaan)}</h3>
-          <p className="text-[11px] text-emerald-100/80">Harga Barang − Uang Muka</p>
+          <p className="text-[11px] text-violet-100/85">Harga Barang − Uang Muka</p>
         </div>
       </section>
 
@@ -157,7 +157,7 @@ const SimulasiPage: React.FC = () => {
                     <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-600 dark:text-stone-300 tabular-nums">
                       {(t.interest * 100)}%
                     </td>
-                    <td className="px-5 py-3.5 text-right text-sm font-bold text-primary dark:text-emerald-400 tabular-nums">
+                    <td className="px-5 py-3.5 text-right text-sm font-bold text-primary dark:text-violet-300 tabular-nums">
                       {formatRupiah(calculateCicilan(pendanaan, t.interest, t.tenor))}
                     </td>
                     <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-500 dark:text-stone-400 tabular-nums">
@@ -196,7 +196,7 @@ const SimulasiPage: React.FC = () => {
                     <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-600 dark:text-stone-300 tabular-nums">
                       {(t.interest * 100)}%
                     </td>
-                    <td className="px-5 py-3.5 text-right text-sm font-bold text-primary dark:text-emerald-400 tabular-nums">
+                    <td className="px-5 py-3.5 text-right text-sm font-bold text-primary dark:text-violet-300 tabular-nums">
                       {formatRupiah(calculateCicilan(pendanaan, t.interest, t.tenor))}
                     </td>
                     <td className="px-5 py-3.5 text-right text-xs font-medium text-stone-500 dark:text-stone-400 tabular-nums">
@@ -232,7 +232,7 @@ const SimulasiPage: React.FC = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-[11px] text-stone-400">Per Cicilan</p>
-                    <p className="font-bold text-sm text-primary dark:text-emerald-400 tabular-nums">
+                    <p className="font-bold text-sm text-primary dark:text-violet-300 tabular-nums">
                       {formatRupiah(calculateProfit(pendanaan, t.interest) / t.tenor)}
                     </p>
                   </div>
@@ -256,7 +256,7 @@ const SimulasiPage: React.FC = () => {
                   </div>
                   <div className="text-right">
                     <p className="text-[11px] text-stone-400">Per Cicilan</p>
-                    <p className="font-bold text-sm text-primary dark:text-emerald-400 tabular-nums">
+                    <p className="font-bold text-sm text-primary dark:text-violet-300 tabular-nums">
                       {formatRupiah(calculateProfit(pendanaan, t.interest) / t.tenor)}
                     </p>
                   </div>

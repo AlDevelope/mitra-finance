@@ -4,23 +4,23 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Warm Swiss Financial Ledger — tenang, bersih, berwibawa */
-  --color-primary: #0F5132;        /* deep pine — kepercayaan & stabilitas finansial */
-  --color-primary-light: #196944;  /* hover primary */
-  --color-accent: #146C43;         /* pine accent — CTA utama & active indicator */
-  --color-accent-light: #198754;
+  /* Editorial Soft Lavender — ungu muda modern, lembut, tenang (bukan neon AI) */
+  --color-primary: #7E60D6;        /* soft amethyst / lavender — tombol utama (kontras WCAG AA dgn putih) */
+  --color-primary-light: #6D4EC6;  /* hover primary */
+  --color-accent: #8F74E0;         /* ungu muda lembut untuk CTA sekunder & aksen */
+  --color-accent-light: #A28AE8;
 
   /* Warna semantik (khusus status & makna, bukan dekorasi) */
-  --color-success: #15803D;        /* green-700 — lunas / masuk */
+  --color-success: #15803D;        /* green-700 — lunas / pemasukan */
   --color-danger: #B91C1C;         /* red-700 — menunggak / hapus / sisa cicilan */
   --color-warning: #B45309;        /* amber-700 — perhatian / jatuh tempo */
 
-  --color-bg-dark: #141619;        /* deep warm charcoal */
-  --color-canvas: #F7F6F2;         /* warm stone paper */
+  --color-bg-dark: #13121A;        /* deep warm-plum charcoal */
+  --color-canvas: #F8F7FA;         /* soft alabaster paper */
   --color-surface: #FFFFFF;
-  --color-border-subtle: #E7E5DF;
+  --color-border-subtle: #E8E5F0;
 
-  --shadow-glass: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-glass: 0 1px 2px rgba(24, 21, 36, 0.04);
 }
 
 @layer base {
@@ -30,8 +30,8 @@
 
   body {
     @apply font-sans antialiased;
-    color: #1C1917;                /* stone-900 — lembut, bukan hitam pekat */
-    background-color: #F7F6F2;     /* warm alabaster / paper canvas */
+    color: #1D1B24;                /* charcoal lembut, bukan hitam pekat */
+    background-color: #F8F7FA;     /* kanvas alabaster-lavender super bersih */
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -45,11 +45,11 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #0F5132;
+    outline-color: #7E60D6;
   }
 
   :focus-visible {
-    outline: 2px solid #0F5132;
+    outline: 2px solid #7E60D6;
     outline-offset: 2px;
   }
 
@@ -63,23 +63,23 @@
 }
 
 @layer components {
-  /* Permukaan kartu bersih berbasis border tipis 1px (tanpa blur palsu / shadow berlebihan) */
+  /* Permukaan kartu bersih berbasis border tipis 1px */
   .glass {
     background-color: #FFFFFF;
-    border: 1px solid #E7E5DF;
-    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+    border: 1px solid #E8E5F0;
+    box-shadow: 0 1px 2px rgba(24, 21, 36, 0.04);
   }
 
   .dark .glass {
-    background-color: #1A1D21;
+    background-color: #1B1A24;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: none;
   }
 
-  /* Sidebar rail bersih */
+  /* Sidebar rail lembut */
   .glass-dark {
-    background-color: #F1EFEA;
-    border-right: 1px solid #E5E2DA;
+    background-color: #F2F0F7;
+    border-right: 1px solid #E5E1EE;
   }
 
   .custom-scrollbar::-webkit-scrollbar {
@@ -92,12 +92,12 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgba(28, 25, 23, 0.14);
+    background-color: rgba(29, 27, 36, 0.14);
     border-radius: 9999px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(28, 25, 23, 0.25);
+    background-color: rgba(29, 27, 36, 0.25);
   }
 
   .hide-scrollbar {
@@ -112,36 +112,36 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-primary: #34D399;
-    --color-primary-light: #10B981;
-    --color-accent: #10B981;
-    --color-accent-light: #34D399;
+    --color-primary: #8D72E1;
+    --color-primary-light: #9E86EA;
+    --color-accent: #9D85E8;
+    --color-accent-light: #B29DF2;
     --color-success: #4ADE80;
     --color-danger: #F87171;
     --color-warning: #FBBF24;
-    --color-bg-dark: #111315;
-    --color-canvas: #111315;
-    --color-surface: #1A1D21;
+    --color-bg-dark: #121118;
+    --color-canvas: #121118;
+    --color-surface: #1B1A24;
     --color-border-subtle: rgba(255, 255, 255, 0.08);
   }
 
   body {
-    color: #F3F4F6;
-    background-color: #111315;
+    color: #F3F2F7;
+    background-color: #121118;
   }
 
   :focus-visible {
-    outline-color: #34D399;
+    outline-color: #A78BFA;
   }
 
   .glass {
-    background-color: #1A1D21;
+    background-color: #1B1A24;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: none;
   }
 
   .glass-dark {
-    background-color: #16181C;
+    background-color: #16151E;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
   }
 
@@ -150,7 +150,7 @@
   }
 
   .bg-white {
-    background-color: #1A1D21;
+    background-color: #1B1A24;
   }
 
   .bg-gray-50, .bg-stone-50 {
@@ -162,15 +162,15 @@
   }
 
   .text-gray-900, .text-gray-800, .text-gray-700, .text-stone-900, .text-stone-800 {
-    color: #F3F4F6 !important;
+    color: #F3F2F7 !important;
   }
 
   .text-gray-600, .text-stone-600 {
-    color: #D1D5DB !important;
+    color: #D4D1DF !important;
   }
 
   .text-gray-500, .text-gray-400, .text-stone-500, .text-stone-400 {
-    color: #9CA3AF !important;
+    color: #9C97AD !important;
   }
 
   .border-gray-100, .border-gray-50, .border-gray-200, .border-stone-200, .border-stone-100 {
@@ -178,8 +178,8 @@
   }
 
   input, textarea, select {
-    background-color: #20242A;
-    color: #F3F4F6;
+    background-color: #22202D;
+    color: #F3F2F7;
     border-color: rgba(255, 255, 255, 0.12);
   }
 }

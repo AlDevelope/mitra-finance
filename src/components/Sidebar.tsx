@@ -123,7 +123,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
                   cn(
                     "flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] transition-colors duration-150",
                     isActive
-                      ? "bg-white dark:bg-white/10 text-primary dark:text-emerald-400 font-semibold border border-stone-200/90 dark:border-white/10 shadow-[0_1px_2px_rgba(24,24,27,0.04)]"
+                      ? "bg-white dark:bg-white/10 text-primary dark:text-violet-300 font-semibold border border-stone-200/90 dark:border-white/10 shadow-[0_1px_2px_rgba(24,24,27,0.04)]"
                       : "text-stone-600 dark:text-stone-400 font-medium hover:text-stone-900 dark:hover:text-white hover:bg-stone-200/50 dark:hover:bg-white/5 border border-transparent"
                   )
                 }

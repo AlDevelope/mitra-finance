@@ -292,7 +292,7 @@ const KeuanganPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowDeleteAllModal(true)}
-              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm text-danger bg-white dark:bg-[#1A1D21] border border-red-200 dark:border-red-500/20 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors flex items-center justify-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm text-danger bg-white dark:bg-[#1B1A24] border border-red-200 dark:border-red-500/20 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors flex items-center justify-center gap-1.5"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Reset Data
@@ -300,7 +300,7 @@ const KeuanganPage: React.FC = () => {
           )}
           <Link
             to="/import"
-            className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm bg-white dark:bg-[#1A1D21] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl font-medium text-xs md:text-sm bg-white dark:bg-[#1B1A24] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 hover:bg-stone-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5"
           >
             <Upload className="w-3.5 h-3.5" />
             Impor
@@ -308,7 +308,7 @@ const KeuanganPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsAddingCategory(true)}
-            className="col-span-2 sm:col-span-1 px-4 py-2 rounded-xl font-semibold text-xs md:text-sm bg-white dark:bg-[#1A1D21] text-primary dark:text-emerald-400 border border-primary/30 hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5"
+            className="col-span-2 sm:col-span-1 px-4 py-2 rounded-xl font-semibold text-xs md:text-sm bg-white dark:bg-[#1B1A24] text-primary dark:text-violet-300 border border-primary/30 hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             Tambah Kategori
@@ -319,7 +319,7 @@ const KeuanganPage: React.FC = () => {
       {/* Categories Modal */}
       {isAddingCategory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/40">
-          <div className="bg-white dark:bg-[#1A1D21] border border-stone-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 shadow-lg space-y-5">
+          <div className="bg-white dark:bg-[#1B1A24] border border-stone-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 shadow-lg space-y-5">
             <div>
               <h3 className="text-lg font-bold text-stone-900 dark:text-white tracking-tight">Kategori Baru</h3>
               <p className="text-xs text-stone-500 mt-1">Masukkan nama kotak keuangan baru Anda.</p>
@@ -330,7 +330,7 @@ const KeuanganPage: React.FC = () => {
               placeholder="Contoh: Tabungan Haji"
               value={newCategoryLabel}
               onChange={e => setNewCategoryLabel(e.target.value)}
-              className="w-full bg-stone-50 dark:bg-[#20242A] border border-stone-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-stone-900 dark:text-white font-medium outline-none focus:border-primary transition-colors"
+              className="w-full bg-stone-50 dark:bg-[#22202D] border border-stone-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-stone-900 dark:text-white font-medium outline-none focus:border-primary transition-colors"
             />
             <div className="flex gap-2.5 justify-end">
               <button
@@ -360,7 +360,7 @@ const KeuanganPage: React.FC = () => {
               key={field.key}
               className={cn(
                 "glass p-5 rounded-2xl group relative flex flex-col justify-between gap-3 transition-colors",
-                field.highlight && "border-primary/40 bg-emerald-50/30 dark:bg-emerald-500/5",
+                field.highlight && "border-primary/40 bg-violet-50/50 dark:bg-violet-500/10",
                 !field.readonly && "hover:border-stone-300 dark:hover:border-white/20"
               )}
             >
@@ -374,7 +374,7 @@ const KeuanganPage: React.FC = () => {
                         value={newLabelText}
                         onChange={(e) => setNewLabelText(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && saveNewLabel(field.key)}
-                        className="flex-1 min-w-0 px-2.5 py-1 bg-white dark:bg-[#20242A] border border-primary/40 rounded-lg text-xs font-medium outline-none"
+                        className="flex-1 min-w-0 px-2.5 py-1 bg-white dark:bg-[#22202D] border border-primary/40 rounded-lg text-xs font-medium outline-none"
                       />
                       <button
                         type="button"
@@ -436,7 +436,7 @@ const KeuanganPage: React.FC = () => {
                 onChange={(e) => handleChange(field.key, e.target.value)}
                 className={cn(
                   "w-full bg-transparent text-xl md:text-2xl font-bold tabular-nums outline-none border-b pb-1 transition-colors truncate",
-                  field.highlight ? "text-primary dark:text-emerald-400" : "text-stone-900 dark:text-white",
+                  field.highlight ? "text-primary dark:text-violet-300" : "text-stone-900 dark:text-white",
                   field.readonly
                     ? "cursor-default border-transparent"
                     : "border-stone-200 dark:border-white/10 focus:border-primary"

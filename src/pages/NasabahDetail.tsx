@@ -43,26 +43,32 @@ const NasabahDetail: React.FC = () => {
   const [payLoading, setPayLoading] = useState(false);
   const [deletingHistoryId, setDeletingHistoryId] = useState<string | null>(null);
 
+  const hasLoadedRef = React.useRef(false);
+
   useEffect(() => {
     if (!id) return;
-    
-    const nasabahUnsub = onSnapshot(doc(db, 'nasabah', id), (doc) => {
-      if (doc.exists()) {
-        setNasabah({ id: doc.id, ...doc.data() } as Nasabah);
+    hasLoadedRef.current = false;
+
+    const nasabahUnsub = onSnapshot(doc(db, 'nasabah', id), (snap) => {
+      if (snap.exists()) {
+        setNasabah({ id: snap.id, ...snap.data() } as Nasabah);
       } else {
-        // If not found, it might have been auto-deleted on lunas
-        // We'll let the user navigate back if they were looking at it
-         if (!loading) navigate('/nasabah');
+        if (hasLoadedRef.current) navigate('/nasabah');
       }
     }, (err) => {
-       console.error("Nasabah detail error:", err);
-       setLoading(false);
+      console.error("Nasabah detail error:", err);
+      setLoading(false);
     });
 
     const historyUnsub = onSnapshot(
       query(collection(db, 'nasabah', id, 'history'), orderBy('angsuran_ke', 'desc')),
       (snap) => {
-        setHistory(snap.docs.map(doc => ({ id: doc.id, ...doc.data() } as Angsuran)));
+        setHistory(snap.docs.map(d => ({ id: d.id, ...d.data() } as Angsuran)));
+        hasLoadedRef.current = true;
+        setLoading(false);
+      },
+      (err) => {
+        console.error("Nasabah history error:", err);
         setLoading(false);
       }
     );
@@ -71,7 +77,7 @@ const NasabahDetail: React.FC = () => {
       nasabahUnsub();
       historyUnsub();
     };
-  }, [id, navigate, loading]);
+  }, [id, navigate]);
 
   const createNotification = async (title: string, message: string, type: NotificationType) => {
     try {
@@ -263,70 +269,68 @@ const NasabahDetail: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <section className="glass p-8 rounded-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full -mr-10 -mt-10 blur-3xl" />
-            
-            <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center md:items-center text-center md:text-left">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl md:rounded-2xl bg-primary text-white flex items-center justify-center text-3xl md:text-4xl font-black shadow-xl">
+          <section className="glass p-6 rounded-2xl">
+            <div className="flex flex-col md:flex-row gap-5 items-center md:items-start text-center md:text-left">
+              <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary text-white flex items-center justify-center text-2xl md:text-3xl font-bold shrink-0">
                 {nasabah.nama.charAt(0)}
               </div>
-              <div className="flex-1 w-full">
-                <div className="flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-3 mb-1">
-                  <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white leading-tight">{nasabah.nama}</h1>
+              <div className="flex-1 w-full min-w-0">
+                <div className="flex flex-col md:flex-row items-center md:items-center gap-2 mb-1">
+                  <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-stone-900 dark:text-white leading-tight">{nasabah.nama}</h1>
                   <span className={cn(
-                    "px-3 py-1 rounded-full text-[8px] md:text-[10px] font-black tracking-widest uppercase",
-                    nasabah.status === NasabahStatus.LUNAS ? "bg-success/10 text-success" : "bg-primary/10 text-primary"
+                    "px-2.5 py-0.5 rounded-md text-[10px] font-semibold tracking-wider uppercase",
+                    nasabah.status === NasabahStatus.LUNAS ? "bg-success/10 text-success" : "bg-primary/10 text-primary dark:text-violet-300"
                   )}>
                     {nasabah.status}
                   </span>
                 </div>
-                <p className="text-gray-500 dark:text-gray-400 font-bold flex items-center justify-center md:justify-start gap-2 text-xs md:text-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                <p className="text-stone-500 dark:text-stone-400 font-medium flex items-center justify-center md:justify-start gap-2 text-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   {nasabah.barang}
                 </p>
-                  <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                     <button 
-                      onClick={() => setShowShareCard(true)}
-                      className="bg-green-500 text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-xl font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-sm transition-all"
-                     >
-                       <MessageCircle className="w-5 h-5 md:w-6 md:h-6" /> WhatsApp
-                     </button>
-                     <button 
-                      onClick={() => setShowShareCard(true)}
-                      className="bg-accent text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-xl font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-sm transition-all"
-                     >
-                       <Share2 className="w-5 h-5 md:w-6 md:h-6" /> Bagikan Status
-                     </button>
-                     <button 
-                      onClick={() => printStrukBukti({ nasabah, history, settings, isLunas: nasabah.status === NasabahStatus.LUNAS || nasabah.sisa_angsuran === 0 })}
-                      className="bg-[#0A1628] text-white px-6 md:px-8 py-3.5 md:py-5 rounded-xl md:rounded-xl font-black text-sm md:text-lg flex items-center justify-center gap-2 md:gap-3 shadow-sm transition-all"
-                     >
-                       <Printer className="w-5 h-5 md:w-6 md:h-6" /> Cetak Struk
-                     </button>
-                  </div>
+                <div className="mt-5 flex flex-wrap justify-center md:justify-start gap-2.5">
+                  <button
+                    onClick={() => setShowShareCard(true)}
+                    className="bg-primary hover:bg-primary-light text-white px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Share2 className="w-4 h-4" /> Bagikan Status
+                  </button>
+                  <button
+                    onClick={() => setShowShareCard(true)}
+                    className="bg-white dark:bg-[#22202D] hover:bg-stone-50 dark:hover:bg-white/10 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-success" /> WhatsApp
+                  </button>
+                  <button
+                    onClick={() => printStrukBukti({ nasabah, history, settings, isLunas: nasabah.status === NasabahStatus.LUNAS || nasabah.sisa_angsuran === 0 })}
+                    className="bg-white dark:bg-[#22202D] hover:bg-stone-50 dark:hover:bg-white/10 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 px-4 py-2.5 rounded-xl font-semibold text-xs md:text-sm flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Printer className="w-4 h-4 text-primary" /> Cetak Struk
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 pt-8 border-t border-gray-100">
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Uang Muka</p>
-                <p className="font-bold text-gray-700">{formatRupiah(nasabah.uang_muka)}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mt-6 pt-6 border-t border-stone-200/80 dark:border-white/10">
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-medium text-stone-500">Uang Muka</p>
+                <p className="font-semibold text-sm text-stone-900 dark:text-white tabular-nums">{formatRupiah(nasabah.uang_muka)}</p>
               </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Rp/Angsuran</p>
-                <p className="font-bold text-primary">{formatRupiah(nasabah.rp_per_angsuran)}</p>
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-medium text-stone-500">Rp/Angsuran</p>
+                <p className="font-semibold text-sm text-primary dark:text-violet-300 tabular-nums">{formatRupiah(nasabah.rp_per_angsuran)}</p>
               </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total Hutang</p>
-                <p className="font-bold text-gray-700">{formatRupiah(nasabah.total_hutang)}</p>
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-medium text-stone-500">Total Hutang</p>
+                <p className="font-semibold text-sm text-stone-900 dark:text-white tabular-nums">{formatRupiah(nasabah.total_hutang)}</p>
               </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-accent uppercase tracking-widest">Sisa Cicilan</p>
-                <p className="font-bold text-accent">{formatRupiah(nasabah.sisa_hutang)}</p>
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-medium text-stone-500">Sisa Cicilan</p>
+                <p className="font-semibold text-sm text-danger tabular-nums">{formatRupiah(nasabah.sisa_hutang)}</p>
               </div>
-              <div className="space-y-1">
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Total MGU</p>
-                <p className="font-bold text-gray-700">{nasabah.jumlah_angsuran} <span className="text-[10px] text-gray-400 uppercase">MGU</span></p>
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-medium text-stone-500">Total MGU</p>
+                <p className="font-semibold text-sm text-stone-900 dark:text-white tabular-nums">{nasabah.jumlah_angsuran} <span className="text-xs font-normal text-stone-400">MGU</span></p>
               </div>
             </div>
           </section>
@@ -426,21 +430,21 @@ const NasabahDetail: React.FC = () => {
 
         <div className="space-y-6">
           <section className="p-6 rounded-2xl bg-primary text-white">
-            <h3 className="text-sm font-semibold mb-5 flex items-center gap-2 text-emerald-100">
-              <Wallet className="w-4 h-4 text-emerald-200" />
+            <h3 className="text-sm font-semibold mb-5 flex items-center gap-2 text-violet-100">
+              <Wallet className="w-4 h-4 text-violet-200" />
               Sisa Cicilan
             </h3>
             <div className="space-y-1">
-              <p className="text-[11px] text-emerald-100/80 uppercase tracking-wider font-semibold">Total Rupiah</p>
+              <p className="text-[11px] text-violet-100/85 uppercase tracking-wider font-semibold">Total Rupiah</p>
               <h4 className="text-3xl font-bold tabular-nums">{formatRupiah(nasabah.sisa_hutang)}</h4>
             </div>
             <div className="mt-6 pt-4 border-t border-white/15 flex justify-between items-end">
               <div>
-                <p className="text-[11px] text-emerald-100/80 uppercase tracking-wider font-semibold">Sisa Angsuran</p>
-                <p className="text-xl font-bold tabular-nums">{nasabah.sisa_angsuran} <span className="text-xs font-normal text-emerald-100/70">MGU</span></p>
+                <p className="text-[11px] text-violet-100/85 uppercase tracking-wider font-semibold">Sisa Angsuran</p>
+                <p className="text-xl font-bold tabular-nums">{nasabah.sisa_angsuran} <span className="text-xs font-normal text-violet-100/75">MGU</span></p>
               </div>
               <div className="bg-white/10 p-2 rounded-lg">
-                <Clock className="w-5 h-5 text-emerald-200" />
+                <Clock className="w-5 h-5 text-violet-200" />
               </div>
             </div>
           </section>
@@ -511,7 +515,7 @@ const NasabahDetail: React.FC = () => {
            <motion.div 
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white dark:bg-[#1A1D21] rounded-2xl p-10 max-w-md w-full text-center relative overflow-hidden shadow-lg"
+            className="bg-white dark:bg-[#1B1A24] rounded-2xl p-10 max-w-md w-full text-center relative overflow-hidden shadow-lg"
            >
               <button 
                 onClick={() => setShowLunasModal(false)}
@@ -526,7 +530,7 @@ const NasabahDetail: React.FC = () => {
                  <CheckCircle2 className="w-12 h-12 text-success" />
               </div>
               
-              <h2 className="text-3xl font-black text-primary dark:text-emerald-400 mb-2">SELAMAT!</h2>
+              <h2 className="text-3xl font-black text-primary dark:text-violet-300 mb-2">SELAMAT!</h2>
               <p className="text-gray-500 dark:text-gray-400 font-medium mb-8">
                 Nasabah <span className="font-bold text-gray-900 dark:text-white">{nasabah.nama}</span> telah melunasi seluruh angsuran untuk <span className="font-bold text-gray-900 dark:text-white">{nasabah.barang}</span>.
               </p>

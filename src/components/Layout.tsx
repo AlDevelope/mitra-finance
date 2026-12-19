@@ -50,7 +50,7 @@ export const Layout: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-[#F7F6F2] dark:bg-[#111315]">
+      <div className="flex items-center justify-center h-screen bg-[#F8F7FA] dark:bg-[#121118]">
         <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -67,7 +67,7 @@ export const Layout: React.FC = () => {
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
   return (
-    <div className="flex h-screen bg-[#F7F6F2] dark:bg-[#111315] overflow-hidden transition-colors duration-200">
+    <div className="flex h-screen bg-[#F8F7FA] dark:bg-[#121118] overflow-hidden transition-colors duration-200">
       {/* Desktop Sidebar */}
       <div className="hidden xl:block">
         <Sidebar onClose={() => {}} />
@@ -81,7 +81,7 @@ export const Layout: React.FC = () => {
       >
         <div className="absolute inset-0 bg-stone-950/40" onClick={toggleMobileMenu} />
         <div
-          className={`absolute left-0 top-0 bottom-0 w-64 bg-[#F1EFEA] dark:bg-[#16181C] transition-transform duration-200 ease-out ${
+          className={`absolute left-0 top-0 bottom-0 w-64 bg-[#F2F0F7] dark:bg-[#16151E] transition-transform duration-200 ease-out ${
             mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -89,7 +89,7 @@ export const Layout: React.FC = () => {
           <button
             onClick={toggleMobileMenu}
             aria-label="Tutup menu"
-            className="absolute top-4 -right-12 w-10 h-10 bg-white dark:bg-[#1A1D21] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 rounded-lg flex items-center justify-center shadow-sm"
+            className="absolute top-4 -right-12 w-10 h-10 bg-white dark:bg-[#1B1A24] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 rounded-lg flex items-center justify-center shadow-sm"
           >
             <X className="w-5 h-5" />
           </button>
@@ -100,7 +100,7 @@ export const Layout: React.FC = () => {
         {/* Mobile Header */}
         <div
           className={cn(
-            "xl:hidden sticky top-0 z-30 transition-colors duration-150 px-4 py-3 flex items-center justify-between bg-[#F7F6F2]/95 dark:bg-[#111315]/95",
+            "xl:hidden sticky top-0 z-30 transition-colors duration-150 px-4 py-3 flex items-center justify-between bg-[#F8F7FA]/95 dark:bg-[#121118]/95",
             scrolled ? "border-b border-stone-200 dark:border-white/10" : "border-b border-transparent"
           )}
         >
@@ -132,7 +132,7 @@ export const Layout: React.FC = () => {
           <button
             onClick={toggleMobileMenu}
             aria-label="Buka menu navigasi"
-            className="w-11 h-11 bg-white dark:bg-[#1A1D21] border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 rounded-lg flex items-center justify-center hover:bg-stone-50 dark:hover:bg-white/5 transition-colors"
+            className="w-11 h-11 bg-white dark:bg-[#1B1A24] border border-stone-200 dark:border-white/10 text-stone-700 dark:text-stone-200 rounded-lg flex items-center justify-center hover:bg-stone-50 dark:hover:bg-white/5 transition-colors"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -150,7 +150,7 @@ export const Layout: React.FC = () => {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 24, opacity: 0 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#16181C] border-t border-stone-200 dark:border-white/10 px-2 py-1.5 grid grid-cols-4 gap-1"
+              className="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#16151E] border-t border-stone-200 dark:border-white/10 px-2 py-1.5 grid grid-cols-4 gap-1"
             >
               {[
                 { icon: LayoutDashboard, label: 'Ringkasan', path: '/dashboard' },
@@ -165,7 +165,7 @@ export const Layout: React.FC = () => {
                     cn(
                       "flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors",
                       isActive
-                        ? "text-primary dark:text-emerald-400 bg-primary/8 dark:bg-emerald-500/10 font-semibold"
+                        ? "text-primary dark:text-violet-300 bg-primary/10 dark:bg-violet-500/15 font-semibold"
                         : "text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white"
                     )
                   }

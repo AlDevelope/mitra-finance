@@ -245,7 +245,7 @@ const KosankuPage: React.FC = () => {
             className={cn(
               'flex-1 md:flex-none md:px-8 py-2 rounded-lg text-sm font-semibold transition-colors',
               kost === k
-                ? 'bg-white dark:bg-[#1A1D21] text-primary dark:text-emerald-400 shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                ? 'bg-white dark:bg-[#1B1A24] text-primary dark:text-violet-300 shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
                 : 'text-stone-500 hover:text-stone-800 dark:hover:text-stone-200'
             )}
           >
@@ -294,7 +294,7 @@ const KosankuPage: React.FC = () => {
                   const raw = e.target.value.replace(/[^0-9]/g, '');
                   setNewModalVal(raw);
                 }}
-                className="bg-stone-50 dark:bg-[#20242A] border border-primary/40 outline-none text-stone-900 dark:text-white font-semibold px-2 py-1 rounded-lg w-full text-xs md:text-sm tabular-nums"
+                className="bg-stone-50 dark:bg-[#22202D] border border-primary/40 outline-none text-stone-900 dark:text-white font-semibold px-2 py-1 rounded-lg w-full text-xs md:text-sm tabular-nums"
                 autoFocus
               />
               <button onClick={handleUpdateModal} className="px-2 py-1 bg-primary text-white rounded-lg"><Check className="w-3.5 h-3.5" /></button>
@@ -306,8 +306,8 @@ const KosankuPage: React.FC = () => {
 
         <div className="p-4 md:p-5 rounded-2xl bg-primary text-white">
           <div className="flex justify-between items-center mb-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-100">Sisa Modal</p>
-            <TrendingUp className="w-4 h-4 text-emerald-200 rotate-180" />
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-100">Sisa Modal</p>
+            <TrendingUp className="w-4 h-4 text-violet-200 rotate-180" />
           </div>
           <h3 className="text-base md:text-2xl font-bold tabular-nums leading-tight">{formatRupiah(totals.sisa)}</h3>
         </div>
@@ -373,7 +373,7 @@ const KosankuPage: React.FC = () => {
                   <td className="px-3 md:px-6 py-3 md:py-5 text-slate-800 dark:text-slate-200 text-[10px] md:text-sm">{r.bulan}</td>
                   <td className="px-3 md:px-6 py-3 md:py-5 text-danger text-[10px] md:text-sm">{formatRupiah(r.keluar)}</td>
                   <td className="px-3 md:px-6 py-3 md:py-5 text-success text-[10px] md:text-sm">{formatRupiah(r.masuk)}</td>
-                  <td className="px-3 md:px-6 py-3 md:py-5 text-primary dark:text-emerald-400 text-xs md:text-base font-black">{formatRupiah(r.jumlah)}</td>
+                  <td className="px-3 md:px-6 py-3 md:py-5 text-primary dark:text-violet-300 text-xs md:text-base font-black">{formatRupiah(r.jumlah)}</td>
                   <td className="px-3 md:px-6 py-3 md:py-5 text-right">
                     <button onClick={() => handleDelete(r.id)} className="p-1 md:p-2 text-gray-300 hover:text-danger hover:bg-danger/5 rounded-lg md:rounded-xl transition-all">
                       <Trash2 className="w-3.5 h-3.5 md:w-4 md:h-4" />
