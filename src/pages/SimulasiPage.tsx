@@ -1,30 +1,33 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { formatRupiah } from '../lib/formulas';
 import { TrendingUp, Calendar, Clock, DollarSign, Wallet, Share2 } from 'lucide-react';
-import { useSettings } from '../hooks/useSettings';
 import { SimulasiShareCard } from '../components/SimulasiShareCard';
 
 const SimulasiPage: React.FC = () => {
-  const { settings } = useSettings();
-  const [harga, setHarga] = useState(1650000);
-  const [uangMuka, setUangMuka] = useState(300000);
+  const location = useLocation();
+  const [harga, setHarga] = useState(0);
+  const [uangMuka, setUangMuka] = useState(0);
   const [showShareModal, setShowShareModal] = useState(false);
 
-  const [localHarga, setLocalHarga] = useState(formatRupiah(1650000));
-  const [localUangMuka, setLocalUangMuka] = useState(formatRupiah(300000));
+  const [localHarga, setLocalHarga] = useState(formatRupiah(0));
+  const [localUangMuka, setLocalUangMuka] = useState(formatRupiah(0));
 
   useEffect(() => {
-    if (settings) {
-      if (settings.simulasi_harga !== undefined) {
-        setHarga(settings.simulasi_harga);
-        setLocalHarga(formatRupiah(settings.simulasi_harga));
-      }
-      if (settings.simulasi_dp !== undefined) {
-        setUangMuka(settings.simulasi_dp);
-        setLocalUangMuka(formatRupiah(settings.simulasi_dp));
-      }
-    }
-  }, [settings]);
+    setHarga(0);
+    setUangMuka(0);
+    setLocalHarga(formatRupiah(0));
+    setLocalUangMuka(formatRupiah(0));
+    setShowShareModal(false);
+
+    return () => {
+      setHarga(0);
+      setUangMuka(0);
+      setLocalHarga(formatRupiah(0));
+      setLocalUangMuka(formatRupiah(0));
+      setShowShareModal(false);
+    };
+  }, [location.key]);
 
   const pendanaan = useMemo(() => Math.max(0, harga - uangMuka), [harga, uangMuka]);
 
@@ -98,7 +101,9 @@ const SimulasiPage: React.FC = () => {
           </div>
           <input
             type="text"
+            inputMode="numeric"
             value={localHarga}
+            onFocus={e => { if (harga === 0) e.currentTarget.select(); }}
             onChange={e => handleChangeHarga(e.target.value)}
             className="w-full bg-transparent text-2xl font-bold text-stone-900 dark:text-white tabular-nums outline-none border-b border-stone-200 dark:border-white/10 focus:border-primary pb-1 transition-colors"
           />
@@ -112,7 +117,9 @@ const SimulasiPage: React.FC = () => {
           </div>
           <input
             type="text"
+            inputMode="numeric"
             value={localUangMuka}
+            onFocus={e => { if (uangMuka === 0) e.currentTarget.select(); }}
             onChange={e => handleChangeDP(e.target.value)}
             className="w-full bg-transparent text-2xl font-bold text-stone-900 dark:text-white tabular-nums outline-none border-b border-stone-200 dark:border-white/10 focus:border-primary pb-1 transition-colors"
           />
